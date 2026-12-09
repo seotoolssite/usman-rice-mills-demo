@@ -1,0 +1,7 @@
+# Usman Rice Mills — demo site
+# Replace the sitemap URL with the live domain before deployment.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

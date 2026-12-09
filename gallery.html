@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | Usman Rice Mills</title>
+<meta name="description" content="Illustrative gallery of mill, paddy, processing, product and packaging areas at Usman Rice Mills.">
+<link rel="canonical" href="https://example.com/gallery.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gallery | Usman Rice Mills">
+<meta property="og:description" content="Illustrative gallery of mill, paddy, processing, product and packaging areas.">
+<meta property="og:url" content="https://example.com/gallery.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="gallery">
+<a class="skip-link" href="#main">Skip to content</a>
+<div data-site-header></div>
+<nav data-breadcrumbs aria-label="Breadcrumb" data-trail="Gallery,"></nav>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <p class="eyebrow">Gallery</p>
+      <h1 class="page-title">A visual index of the mill, the grain and the packing.</h1>
+      <p class="lead">
+        Every image below is a labelled placeholder. Real mill photography will replace them once it is
+        supplied, so buyers are never shown a photograph of a different facility.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filters" style="grid-template-columns:1fr;">
+        <div class="field">
+          <label for="galleryFilter">Filter by category</label>
+          <select id="galleryFilter" data-gallery-filter>
+            <option value="all">All categories</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gallery-grid" data-gallery-grid></div>
+      <div data-gallery-empty hidden></div>
+    </div>
+  </section>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lightbox__inner">
+      <div class="lightbox__media" data-lightbox-media></div>
+      <div class="lightbox__bar">
+        <div>
+          <p class="lightbox__title" data-lightbox-title></p>
+          <span class="lightbox__count" data-lightbox-count></span>
+        </div>
+        <div class="lightbox__controls">
+          <button class="icon-btn" type="button" data-lightbox-prev aria-label="Previous image">←</button>
+          <button class="icon-btn" type="button" data-lightbox-next aria-label="Next image">→</button>
+          <button class="icon-btn lightbox__close" type="button" data-lightbox-close aria-label="Close image viewer">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div data-site-footer></div>
+<div data-mobile-cta></div>
+
+<script src="site-data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/gallery.js"></script>
+</body>
+</html>
