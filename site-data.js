@@ -616,7 +616,7 @@ const SITE_DATA = {
       title: "Page Not Found | Usman Rice Mills",
       description: "The page you requested could not be found. Use the links to continue browsing Usman Rice Mills."
     }
-  }
+  },
 
   /* Backward-compatible fields retained from the previous repository data model. */
   productCategories: ["Basmati", "Non-Basmati"],
