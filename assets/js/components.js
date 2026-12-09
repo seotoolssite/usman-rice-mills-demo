@@ -131,7 +131,7 @@
     var panel = buildMobilePanel(page);
 
     var inner = el("div", { class: "container site-header__inner" }, [brandLink, nav, actions, toggle]);
-    var header = el("header", { class: "site-header" }, [inner, panel]);
+    var header = el("header", { class: "site-header", id: "top" }, [inner, panel]);
 
     mount.appendChild(header);
 
@@ -207,7 +207,7 @@
     var mount = document.querySelector("[data-site-footer]");
     if (!mount) return;
 
-    var navLinks = DATA.navigation.map(function (item) {
+    var navLinks = (DATA.footerExplore || []).map(function (item) {
       return el("li", null, [el("a", { href: item.href, text: item.label })]);
     });
 
@@ -240,8 +240,8 @@
       el("ul", { class: "footer-links" }, [
         el("li", null, [el("a", { href: "products.html", text: "Product catalogue" })]),
         el("li", null, [el("a", { href: "packaging.html", text: "Packaging formats" })]),
-        el("li", null, [el("a", { href: "quality.html", text: "Specifications" })]),
-        el("li", null, [el("a", { href: "faq.html", text: "Buyer FAQ" })]),
+        el("li", null, [el("a", { href: "quality.html#product-specifications", text: "Product features" })]),
+        el("li", null, [el("a", { href: "faq.html#buyer-questions", text: "Buyer questions" })]),
         el("li", null, [el("a", { href: "contact.html#quote", text: "Request a quote" })])
       ])
     ]);
@@ -260,9 +260,7 @@
     var bottom = el("div", { class: "footer-bottom" }, [
       el("p", { text: "© " + new Date().getFullYear() + " " + DATA.brand.name + ". All rights reserved." }),
       el("p", null, [
-        el("a", { href: "faq.html", text: "FAQ", style: "color:#8E8B85;text-decoration:none;" }),
-        " · ",
-        el("a", { href: "contact.html", text: "Contact", style: "color:#8E8B85;text-decoration:none;" })
+        el("a", { href: "#top", text: "Back to top", style: "color:#8E8B85;text-decoration:none;" })
       ])
     ]);
 
@@ -281,6 +279,7 @@
     var mount = document.querySelector("[data-breadcrumbs]");
     if (!mount) return;
 
+    mount.classList.add("breadcrumbs");
     var page = currentPage();
     if (page === "home" || page === "404") { mount.hidden = true; return; }
 
@@ -304,8 +303,10 @@
       items.push(el("li", null, [el("span", { "aria-current": "page", text: label })]));
     }
 
-    mount.innerHTML = "";
-    mount.appendChild(el("div", { class: "container" }, [el("ol", null, items)]));
+    while (mount.firstChild) mount.removeChild(mount.firstChild);
+    mount.appendChild(el("div", { class: "container" }, [
+      el("ol", { role: "list" }, items)
+    ]));
   }
 
   /* ----------------------------------------------------------- mobile CTA */
