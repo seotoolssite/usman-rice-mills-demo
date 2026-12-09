@@ -92,4 +92,45 @@ jobs:
               print("\\n".join(failures))
               sys.exit(1)
           print("All local HTML href/src references resolve.")
+
+          import re
+          import xml.etree.ElementTree as ET
+          languages = ("en", "ur")
+          pages = ("index.html", "about.html", "products.html", "processing.html", "facilities.html", "quality.html", "packaging.html", "gallery.html", "faq.html", "contact.html", "blog.html")
+          base = "https://seotoolssite.github.io/usman-rice-mills-demo/"
+          expected = set()
+          for language in languages:
+              titles, descriptions = set(), set()
+              for name in pages:
+                  path = root / language / name
+                  if not path.exists():
+                      failures.append(f"Missing language page: {path}")
+                      continue
+                  source = path.read_text(encoding="utf-8")
+                  canonical = base + language + "/" + ("" if name == "index.html" else name)
+                  if f'<html lang="{language}"' not in source:
+                      failures.append(f"Incorrect html lang on {path}")
+                  if f'<link rel="canonical" href="{canonical}">' not in source:
+                      failures.append(f"Incorrect self canonical on {path}")
+                  for code in ("en", "ur", "x-default"):
+                      alt = base + ("en" if code == "x-default" else code) + "/" + ("" if name == "index.html" else name)
+                      if f'hreflang="{code}" href="{alt}"' not in source:
+                          failures.append(f"Missing or incorrect {code} hreflang on {path}")
+                  title = re.search(r"<title>(.*?)</title>", source, re.S)
+                  desc = re.search(r'<meta name="description" content="([^"]*)"', source)
+                  if not title or not title.group(1).strip(): failures.append(f"Missing title on {path}")
+                  elif title.group(1) in titles: failures.append(f"Duplicate {language} title: {path}")
+                  else: titles.add(title.group(1))
+                  if not desc or not desc.group(1).strip(): failures.append(f"Missing description on {path}")
+                  elif desc.group(1) in descriptions: failures.append(f"Duplicate {language} description: {path}")
+                  else: descriptions.add(desc.group(1))
+                  expected.add(canonical)
+          sitemap = ET.parse(root / "sitemap.xml").getroot()
+          locs = {node.text for node in sitemap.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+          for url in sorted(expected - locs): failures.append(f"Missing from sitemap: {url}")
+          for url in sorted(locs - expected): failures.append(f"Unexpected sitemap URL: {url}")
+          if failures:
+              print("\\n".join(failures))
+              sys.exit(1)
+          print("All 22 language URLs have unique metadata, self canonicals, reciprocal hreflang and sitemap entries.")
           PY

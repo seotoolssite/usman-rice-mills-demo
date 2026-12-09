@@ -312,6 +312,42 @@ jobs:
             if (!status.includes("Form is not connected yet")) errors.push("Contact form did not show the disconnected fallback");
             if (!(await page.locator("[data-form-status] a").count())) errors.push("Contact form fallback links missing");
 
+            // Verify separate English / Urdu URLs, SEO tags and same-page language switching.
+            const languagePages = ["", "about.html", "products.html", "processing.html", "facilities.html", "quality.html", "packaging.html", "gallery.html", "faq.html", "contact.html", "blog.html"];
+            for (const slug of languagePages) {
+              for (const language of ["en", "ur"]) {
+                const path = language + "/" + slug;
+                const response = await page.goto(process.env.BASE_URL + path, { waitUntil: "networkidle" });
+                if (!response || !response.ok()) errors.push("Language route failed: " + path);
+                const seo = await page.evaluate(() => ({
+                  lang: document.documentElement.lang,
+                  dir: document.documentElement.dir,
+                  canonical: document.querySelector('link[rel="canonical"]')?.href,
+                  alternates: Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map(x => x.hreflang),
+                  title: document.title,
+                  description: document.querySelector('meta[name="description"]')?.content
+                }));
+                if (seo.lang !== language || (language === "ur" && seo.dir !== "rtl")) errors.push("Wrong document language/direction: " + path + " " + JSON.stringify(seo));
+                if (!seo.canonical || !seo.canonical.includes("/" + language + "/")) errors.push("Wrong canonical: " + path);
+                for (const code of ["en", "ur", "x-default"]) if (!seo.alternates.includes(code)) errors.push("Missing hreflang " + code + " on " + path);
+                if (!seo.title || !seo.description) errors.push("Missing SEO title/description: " + path);
+              }
+            }
+            await page.goto(process.env.BASE_URL + "en/about.html", { waitUntil: "networkidle" });
+            await page.locator('.header-actions [data-language="ur"]').click();
+            await page.waitForURL("**/ur/about.html");
+            if (!page.url().endsWith("/ur/about.html")) errors.push("Language switch did not preserve the current page URL");
+
+            // Dark mode must toggle and persist across a reload.
+            await page.goto(process.env.BASE_URL + "en/", { waitUntil: "networkidle" });
+            await page.locator(".header-actions .theme-toggle").click();
+            if (await page.locator("html").getAttribute("data-theme") !== "dark") errors.push("Dark mode did not activate");
+            if (await page.evaluate(() => localStorage.getItem("urm-theme")) !== "dark") errors.push("Dark mode preference was not saved");
+            await page.reload({ waitUntil: "networkidle" });
+            if (await page.locator("html").getAttribute("data-theme") !== "dark") errors.push("Dark mode did not persist after reload");
+            await page.locator(".header-actions .theme-toggle").click();
+            if (await page.locator("html").getAttribute("data-theme") !== "light") errors.push("Light mode did not restore");
+
             await browser.close();
             if (errors.length) {
               console.error(errors.join("\\n"));
