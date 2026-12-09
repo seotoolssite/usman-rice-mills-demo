@@ -32,7 +32,8 @@
                     target: row.external ? "_blank" : null,
                     rel: row.external ? "noopener" : null
                   })
-                : row.value
+                : row.value,
+              D.DEMO_MODE && D.contact.verified !== true ? UI.sampleBadge() : null
             ])
           ])
         ]));
