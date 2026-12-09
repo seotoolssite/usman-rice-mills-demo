@@ -27,6 +27,32 @@ jobs:
           node --check site-data.js
           find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
 
+      - name: Validate centralized demo data
+        run: |
+          node - <<'NODE'
+          const fs = require("fs");
+          const vm = require("vm");
+          const context = { window: {} };
+          vm.runInNewContext(fs.readFileSync("site-data.js", "utf8"), context);
+          const data = context.window.SITE_DATA;
+          const checks = [
+            ["DEMO_MODE remains enabled", data.DEMO_MODE === true],
+            ["Products are structured", Array.isArray(data.products.items) && data.products.items.every(x => x.verified === false)],
+            ["Processing records are marked sample", Array.isArray(data.processing.stages) && data.processing.stages.every(x => x.verified === false)],
+            ["Facilities are marked sample", Array.isArray(data.facilities) && data.facilities.every(x => x.verified === false)],
+            ["Quality remains a structured object", Array.isArray(data.quality.checkpoints) && Array.isArray(data.quality.vocabulary)],
+            ["Packaging remains a structured object", Array.isArray(data.packaging.formats) && Array.isArray(data.packaging.services)],
+            ["Gallery records are marked sample", Array.isArray(data.gallery) && data.gallery.every(x => x.verified === false)],
+            ["FAQ records are marked sample", Array.isArray(data.faqs) && data.faqs.every(x => x.verified === false)],
+            ["Legacy quality alias is retained", Array.isArray(data.legacyQuality)],
+            ["Legacy packaging alias is retained", Array.isArray(data.legacyPackaging)]
+          ];
+          for (const [label, ok] of checks) {
+            console.log((ok ? "PASS " : "FAIL ") + label);
+          }
+          if (checks.some(([, ok]) => !ok)) process.exit(1);
+          NODE
+
       - name: Check local HTML references
         run: |
           python3 - <<'PY'
