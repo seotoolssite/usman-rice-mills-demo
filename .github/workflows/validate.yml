@@ -75,7 +75,7 @@ jobs:
                       if value:
                           self.references.append(value)
 
-          for page in sorted(root.glob("*.html")):
+          for page in sorted(list(root.glob("*.html")) + list(root.glob("en/*.html")) + list(root.glob("ur/*.html"))):
               parser = ReferenceParser()
               parser.feed(page.read_text(encoding="utf-8"))
               for value in parser.references:
