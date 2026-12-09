@@ -121,6 +121,46 @@ Object.assign(T,{
 "Sizes: ":"سائز: ","Showing":"دکھائی جا رہی ہیں","sample products":"نمونہ مصنوعات"
 });
 
+
+Object.assign(T,{
+"Super Kernel Basmati — white rice":"سپر کرنل باسمتی — سفید چاول",
+"Steam processed, polished (sample)":"اسٹیم سے تیار، پالش شدہ (نمونہ)",
+"Extra-long grain aromatic, parboiled":"اضافی لمبا خوشبودار پاربوائلڈ دانہ",
+"Sella / parboiled finish (sample)":"سیلا / پاربوائلڈ شکل (نمونہ)",
+"Long-grain non-aromatic, parboiled":"لمبے دانے والا غیر خوشبودار پاربوائلڈ چاول",
+"Unpolished, bran retained (sample)":"بغیر پالش، بھوسی برقرار (نمونہ)",
+"Steaming / parboiling (optional)":"بھاپ دینا / پاربوائل کرنا (ضرورت کے مطابق)",
+"Illustrative placeholder for a rice mill exterior photograph":"چاول کی مل کے بیرونی حصے کی مثالی تصویر",
+"Illustrative placeholder for paddy intake area":"دھان وصول کرنے کی جگہ کی مثالی تصویر",
+"Illustrative placeholder for a paddy grain sample":"دھان کے نمونے کی مثالی تصویر",
+"Illustrative placeholder for a drying and conditioning area":"خشک کرنے اور نمی درست کرنے کی جگہ کی مثالی تصویر",
+"Illustrative placeholder for dehusking equipment":"چھلکا اتارنے والی مشینری کی مثالی تصویر",
+"Illustrative placeholder for a milling and polishing line":"ملنگ اور پالش کی لائن کی مثالی تصویر",
+"Illustrative placeholder for an optical colour sorter":"رنگ کے مطابق چھانٹی کی مشین کی مثالی تصویر",
+"Illustrative placeholder for finished white rice":"تیار سفید چاول کی مثالی تصویر",
+"Illustrative placeholder for sella rice":"سیلا چاول کی مثالی تصویر",
+"Illustrative placeholder for a retail rice pack":"ریٹیل چاول پیک کی مثالی تصویر",
+"Illustrative placeholder for a bulk FIBC rice bag":"چاول کے جمبو بیگ کی مثالی تصویر",
+"Illustrative placeholder for a rice storage warehouse":"چاول کے گودام کی مثالی تصویر",
+"A company profile document will be published once the client supplies the final file.":"کمپنی کی حتمی فائل ملنے کے بعد تعارفی دستاویز یہاں دستیاب ہوگی۔",
+"Usman Rice Mills — Rice Milling & Processing in Arifwala, Punjab":"عثمان رائس ملز — عارف والا، پنجاب میں چاول کی ملنگ اور پروسیسنگ",
+"Usman Rice Mills is a rice milling and processing business in Arifwala, Punjab, Pakistan. Explore rice categories, processing, packing options and send a buyer enquiry.":"عثمان رائس ملز عارف والا، پنجاب، پاکستان میں چاول کی ملنگ اور پروسیسنگ کا کاروبار ہے۔ چاول کی اقسام، پروسیسنگ اور پیکنگ دیکھیں اور اپنی درخواست بھیجیں۔",
+"About Usman Rice Mills — Arifwala, Punjab":"عثمان رائس ملز کا تعارف — عارف والا، پنجاب",
+"Rice Products — Basmati & Non-Basmati | Usman Rice Mills":"چاول کی مصنوعات — باسمتی اور نان باسمتی | عثمان رائس ملز",
+"Rice Specification & Enquiry | Usman Rice Mills":"چاول کی تفصیلات اور رابطہ | عثمان رائس ملز",
+"Rice Processing Stages | Usman Rice Mills":"چاول کی پروسیسنگ کے مراحل | عثمان رائس ملز",
+"Facilities | Usman Rice Mills":"سہولیات | عثمان رائس ملز",
+"Quality & Specifications | Usman Rice Mills":"معیار اور تفصیلات | عثمان رائس ملز",
+"Rice Packaging Formats | Usman Rice Mills":"چاول کی پیکنگ کی اقسام | عثمان رائس ملز",
+"Gallery | Usman Rice Mills":"تصاویر | عثمان رائس ملز",
+"Buyer FAQ | Usman Rice Mills":"خریداروں کے سوالات | عثمان رائس ملز",
+"Contact & Request a Quote | Usman Rice Mills":"رابطہ اور قیمت معلوم کریں | عثمان رائس ملز",
+"Buyer Notes & Articles | Usman Rice Mills":"خریداروں کے لیے مضامین | عثمان رائس ملز",
+"Article | Usman Rice Mills":"مضمون | عثمان رائس ملز",
+"Page Not Found | Usman Rice Mills":"صفحہ نہیں ملا | عثمان رائس ملز",
+"DEMO CONTENT — product ranges, specifications, facilities, certifications, capacity, contact details and availability require confirmation from the business.":"ڈیمو مواد — مصنوعات، تفصیلات، سہولیات، سرٹیفکیٹس، صلاحیت، رابطے اور دستیابی کی معلومات کاروبار سے تصدیق کے بعد شامل کی جائیں گی۔"
+});
+
 function normal(s){return String(s||"").replace(/\s+/g," ").trim();}
 function translate(s){var k=normal(s),m;if(Object.prototype.hasOwnProperty.call(T,k))return T[k];if((m=k.match(/^Sizes:\s*(.*)$/)))return "سائز: "+m[1];if((m=k.match(/^View (.+) products$/)))return "دیکھیں "+(T[m[1]]||m[1])+" کی مصنوعات";if((m=k.match(/^Showing (\d+) of (\d+) sample products$/)))return "کل "+m[2]+" میں سے "+m[1]+" نمونہ مصنوعات دکھائی جا رہی ہیں";if((m=k.match(/^Open image:\s*(.*)$/)))return "تصویر کھولیں: "+(T[m[1]]||m[1]);if((m=k.match(/^Call\s+(.+)$/)))return "کال کریں "+m[1];return null;}
 function textNode(n){if(!textOriginal.has(n))textOriginal.set(n,n.nodeValue);var src=textOriginal.get(n);if(lang==="en"){if(n.nodeValue!==src)n.nodeValue=src;return;}var v=translate(src);if(v!==null){var a=(src.match(/^\s*/)||[""])[0],b=(src.match(/\s*$/)||[""])[0],next=a+v+b;if(n.nodeValue!==next)n.nodeValue=next;}}
@@ -129,6 +169,6 @@ function tree(root){if(!root)return;if(root.nodeType===3){textNode(root);return;
 function buttons(){document.querySelectorAll("[data-language]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-language")===lang?"true":"false");});}
 function apply(next,save){lang=next==="ur"?"ur":"en";document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";document.body.classList.toggle("is-urdu",lang==="ur");document.body.classList.toggle("is-english",lang==="en");tree(document);buttons();if(save){try{localStorage.setItem(KEY,lang);}catch(e){}}document.dispatchEvent(new CustomEvent("language:change",{detail:{language:lang}}));}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-language]");if(b){e.preventDefault();apply(b.getAttribute("data-language"),true);}});
-function init(){var saved="en";try{saved=localStorage.getItem(KEY)||"en";}catch(e){}apply(saved,false);var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap";document.head.appendChild(font);var observer=new MutationObserver(function(records){records.forEach(function(r){if(r.type==="characterData")textNode(r.target);else r.addedNodes.forEach(function(n){tree(n);});});});observer.observe(document.body,{childList:true,subtree:true,characterData:true});window.SiteLanguage={set:function(l){apply(l,true);},get:function(){return lang;},translate:function(root){tree(root||document);}};}
+function init(){var saved="en";try{saved=localStorage.getItem(KEY)||"en";}catch(e){}apply(saved,false);var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap";document.head.appendChild(font);var observer=new MutationObserver(function(records){records.forEach(function(r){if(r.type==="characterData")textNode(r.target);else if(r.type==="attributes")attributeTree(r.target);else r.addedNodes.forEach(function(n){tree(n);});});});observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["content","title","aria-label","placeholder","alt"]});observer.observe(document.head,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["content","title","aria-label","placeholder","alt"]});window.SiteLanguage={set:function(l){apply(l,true);},get:function(){return lang;},translate:function(root){tree(root||document);}};}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
