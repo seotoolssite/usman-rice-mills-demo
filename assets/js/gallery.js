@@ -66,7 +66,7 @@
         }, [
           UI.placeholder(item.alt, { modifier: "ph--square" }),
           el("div", { class: "gallery-item__caption" }, [
-            el("span", { text: item.title }),
+            el("span", null, [item.title, D.DEMO_MODE && item.verified !== true ? UI.sampleBadge() : null]),
             el("span", { text: item.category })
           ])
         ]);
@@ -84,6 +84,7 @@
       boxMedia.innerHTML = "";
       boxMedia.appendChild(UI.placeholder(item.alt, { modifier: "ph--wide" }));
       boxTitle.textContent = item.title;
+      if (D.DEMO_MODE && item.verified !== true) boxTitle.appendChild(UI.sampleBadge());
       boxCount.textContent = "Image " + (index + 1) + " of " + currentItems.length + " · " + item.category;
     }
 
