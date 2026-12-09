@@ -111,6 +111,60 @@ jobs:
             await page.keyboard.press("Escape");
             if (await menu.getAttribute("aria-expanded") !== "false") errors.push("Mobile menu did not close with Escape");
 
+            // Urdu / English switch, RTL, page navigation and saved preference.
+            await page.setViewportSize({ width: 1440, height: 900 });
+            await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+            await page.locator('.header-actions [data-language="ur"]').click();
+            let languageState = await page.evaluate(() => ({
+              lang: document.documentElement.lang,
+              dir: document.documentElement.dir,
+              saved: localStorage.getItem("urm-language"),
+              heading: document.querySelector("main h1")?.innerText.trim()
+            }));
+            if (languageState.lang !== "ur" || languageState.dir !== "rtl" || languageState.saved !== "ur") {
+              errors.push("Urdu switch did not apply Urdu / RTL or save the preference");
+            }
+            if (languageState.heading !== "چاول کی ملنگ خریدار کی طے شدہ ضرورت کے مطابق۔") {
+              errors.push("Home page heading was not translated into Urdu: " + languageState.heading);
+            }
+
+            const urduPages = [
+              "about.html", "products.html", "product-detail.html?id=super-kernel-basmati-white",
+              "processing.html", "facilities.html", "quality.html", "packaging.html",
+              "gallery.html", "faq.html", "contact.html", "blog.html",
+              "article-template.html?slug=reading-a-rice-specification", "404.html"
+            ];
+            for (const file of urduPages) {
+              await page.goto(process.env.BASE_URL + file, { waitUntil: "networkidle" });
+              const state = await page.evaluate(() => ({
+                lang: document.documentElement.lang,
+                dir: document.documentElement.dir
+              }));
+              if (state.lang !== "ur" || state.dir !== "rtl") errors.push(file + ": Urdu preference did not persist across pages");
+            }
+
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+            await page.locator(".nav-toggle").click();
+            await page.locator('.mobile-panel [data-language="en"]').click();
+            let mobileLanguage = await page.evaluate(() => ({
+              lang: document.documentElement.lang,
+              dir: document.documentElement.dir,
+              saved: localStorage.getItem("urm-language")
+            }));
+            if (mobileLanguage.lang !== "en" || mobileLanguage.dir !== "ltr" || mobileLanguage.saved !== "en") {
+              errors.push("Mobile English switch did not restore English / LTR or save preference");
+            }
+            await page.locator('.mobile-panel [data-language="ur"]').click();
+            mobileLanguage = await page.evaluate(() => ({
+              lang: document.documentElement.lang,
+              dir: document.documentElement.dir,
+              saved: localStorage.getItem("urm-language")
+            }));
+            if (mobileLanguage.lang !== "ur" || mobileLanguage.dir !== "rtl" || mobileLanguage.saved !== "ur") {
+              errors.push("Mobile Urdu switch did not apply Urdu / RTL or save preference");
+            }
+
             await page.goto(process.env.BASE_URL + "products.html", { waitUntil: "networkidle" });
             await page.locator("#filterSearch").fill("IRRI-6");
             await page.waitForTimeout(150);
