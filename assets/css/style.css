@@ -453,7 +453,7 @@ main { display: block; }
   padding: .9rem 0 1.4rem;
 }
 
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
   .primary-nav { display: block; }
   .header-actions { display: flex; }
   .nav-toggle { display: none; }
@@ -1269,7 +1269,7 @@ main { display: block; }
 .mobile-cta a:hover { color: var(--red); }
 .mobile-cta a.is-primary { background: var(--red); color: #fff; }
 .mobile-cta a.is-primary:hover { background: var(--red-dark); color: #fff; }
-@media (min-width: 1000px) {
+@media (min-width: 1200px) {
   .mobile-cta { display: none; }
 }
 @media (max-width: 999px) {
