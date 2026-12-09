@@ -631,8 +631,8 @@ const SITE_DATA = {
     {name:"IRRI-9",category:"Non-Basmati",form:"Sella / Parboiled",note:"Illustrative item; confirm variety and specification."}
   ],
   process: ["Paddy intake and initial inspection","Pre-cleaning","Drying and conditioning","Steaming or parboiling (where required)","Dehusking and paddy separation","Milling and polishing","Grading and colour sorting","Quality review","Packing and dispatch"],
-  quality: ["Moisture content","Broken percentage","Head rice","Grain length","Foreign matter"],
-  packaging: ["PP woven bags","BOPP laminated bags","Jute bags","Poly bags","Cartons","FIBC jumbo bags"],
+  legacyQuality: ["Moisture content","Broken percentage","Head rice","Grain length","Foreign matter"],
+  legacyPackaging: ["PP woven bags","BOPP laminated bags","Jute bags","Poly bags","Cartons","FIBC jumbo bags"],
   demoNotice: "DEMO CONTENT — product ranges, specifications, facilities, certifications, capacity, contact details and availability require confirmation from the business."
 
 };
