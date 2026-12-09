@@ -46,7 +46,7 @@
       D.processing.homeSteps.forEach(function (step, i) {
         procMount.appendChild(el("div", { class: "process-preview__step" }, [
           el("span", { class: "process-preview__num", text: String(i + 1).padStart(2, "0") }),
-          el("h3", { text: step.title }),
+          el("h3", null, [step.title, D.DEMO_MODE && step.verified !== true ? UI.sampleBadge() : null]),
           el("p", { text: step.text })
         ]));
       });
@@ -71,7 +71,7 @@
     if (qMount) {
       D.quality.checkpoints.slice(0, 4).forEach(function (c) {
         qMount.appendChild(el("li", null, [
-          el("strong", { text: c.title + ": " }),
+          el("strong", null, [c.title + ": ", D.DEMO_MODE && c.verified !== true ? UI.sampleBadge() : null]),
           c.description
         ]));
       });
@@ -96,7 +96,7 @@
     if (wMount) {
       D.whyChooseUs.forEach(function (item) {
         wMount.appendChild(el("article", { class: "why-card" }, [
-          el("h3", { text: item.title }),
+          el("h3", null, [item.title, D.DEMO_MODE && item.verified !== true ? UI.sampleBadge() : null]),
           el("p", { text: item.text })
         ]));
       });
@@ -109,7 +109,7 @@
         gMount.appendChild(el("div", { class: "gallery-item" }, [
           UI.placeholder(g.alt, { modifier: "ph--square" }),
           el("div", { class: "gallery-item__caption" }, [
-            el("span", { text: g.title }),
+            el("span", null, [g.title, D.DEMO_MODE && g.verified !== true ? UI.sampleBadge() : null]),
             el("span", { text: g.category })
           ])
         ]));
