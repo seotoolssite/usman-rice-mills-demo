@@ -12,6 +12,7 @@
     document.querySelectorAll("[data-about]").forEach(function (node) {
       var key = node.getAttribute("data-about");
       if (D.about[key]) node.textContent = D.about[key];
+      if (D.DEMO_MODE && D.about.verified !== true) node.appendChild(UI.sampleBadge());
     });
 
     var dMount = document.querySelector("[data-downloads]");
