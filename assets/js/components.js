@@ -152,7 +152,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (window.innerWidth >= 1000 && panel.classList.contains("is-open")) {
+      if (window.innerWidth >= 1200 && panel.classList.contains("is-open")) {
         toggle.setAttribute("aria-expanded", "false");
         panel.classList.remove("is-open");
       }
