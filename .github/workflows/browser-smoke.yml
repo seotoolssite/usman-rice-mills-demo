@@ -272,7 +272,7 @@ jobs:
             const footerLinks = await page.locator(".site-footer a").evaluateAll(links => links.map(a => a.getAttribute("href")));
             for (const href of footerLinks) {
               if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("https://")) continue;
-              const target = new URL(href, location.href);
+              const target = new URL(href, page.url());
               const response = await page.request.get(target.href);
               if (!response.ok()) errors.push("Footer link failed: " + href + " (" + response.status() + ")");
             }
