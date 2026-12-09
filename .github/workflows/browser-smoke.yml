@@ -193,6 +193,94 @@ jobs:
             // Restore English so the remaining legacy assertions use their expected labels.
             await page.locator('.mobile-panel [data-language="en"]').click();
 
+            // Header, breadcrumbs and four-column footer regression checks.
+            for (const width of [1200, 1280, 1440]) {
+              await page.setViewportSize({ width, height: 900 });
+              await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+              const headerState = await page.evaluate(() => {
+                const inner = document.querySelector(".site-header__inner");
+                const nav = document.querySelector(".primary-nav");
+                const items = Array.from(document.querySelectorAll(".primary-nav li"));
+                const tops = items.map(item => Math.round(item.getBoundingClientRect().top));
+                return {
+                  navVisible: getComputedStyle(nav).display !== "none",
+                  count: items.length,
+                  oneRow: tops.every(top => top === tops[0]),
+                  overflow: inner.scrollWidth > inner.clientWidth + 2,
+                  labels: Array.from(document.querySelectorAll(".primary-nav a")).map(a => a.textContent.trim())
+                };
+              });
+              if (!headerState.navVisible || headerState.count !== 7 || !headerState.oneRow || headerState.overflow) {
+                errors.push(width + "px desktop header is not a single seven-link row: " + JSON.stringify(headerState));
+              }
+              if (headerState.labels.join("|") !== "About|Products|Processing|Facilities|Quality|Packaging|Contact") {
+                errors.push(width + "px desktop navigation labels/order incorrect: " + headerState.labels.join("|"));
+              }
+            }
+
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+            if (!(await page.locator(".nav-toggle").isVisible())) errors.push("Mobile hamburger is not visible");
+            if (!(await page.locator(".primary-nav").isHidden())) errors.push("Desktop navigation should collapse on mobile");
+            if (await page.locator(".footer-grid > *").count() !== 4) errors.push("Footer does not contain four columns");
+            const mobileFooterColumns = await page.locator(".footer-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+            if (mobileFooterColumns !== 1) errors.push("Mobile footer should stack into one readable column");
+
+            await page.goto(process.env.BASE_URL + "about.html", { waitUntil: "networkidle" });
+            let breadcrumbState = await page.locator(".breadcrumbs").evaluate(nav => {
+              const list = nav.querySelector("ol");
+              const items = Array.from(list.querySelectorAll("li"));
+              const tops = items.map(item => Math.round(item.getBoundingClientRect().top));
+              return {
+                count: items.length,
+                labels: items.map(item => item.innerText.trim()),
+                oneLine: tops.every(top => top === tops[0]),
+                marker: getComputedStyle(list).listStyleType,
+                current: list.querySelector('[aria-current="page"]')?.innerText.trim(),
+                homeHref: items[0]?.querySelector("a")?.getAttribute("href")
+              };
+            });
+            if (breadcrumbState.count !== 2 || breadcrumbState.labels.join("|") !== "Home|About" ||
+                !breadcrumbState.oneLine || breadcrumbState.marker !== "none" ||
+                breadcrumbState.current !== "About" || breadcrumbState.homeHref !== "index.html") {
+              errors.push("English breadcrumbs are incorrect: " + JSON.stringify(breadcrumbState));
+            }
+
+            await page.locator('.header-actions [data-language="ur"]').click();
+            const urduChrome = await page.evaluate(() => ({
+              lang: document.documentElement.lang,
+              dir: document.documentElement.dir,
+              crumbs: Array.from(document.querySelectorAll(".breadcrumbs li")).map(li => li.innerText.trim()),
+              explore: Array.from(document.querySelectorAll(".footer-grid > :nth-child(2) a")).map(a => a.innerText.trim()),
+              buyers: Array.from(document.querySelectorAll(".footer-grid > :nth-child(3) a")).map(a => a.innerText.trim()),
+              backToTop: document.querySelector(".footer-bottom a")?.innerText.trim()
+            }));
+            if (urduChrome.lang !== "ur" || urduChrome.dir !== "rtl" ||
+                urduChrome.crumbs.join("|") !== "ہوم|تعارف" ||
+                !urduChrome.explore.includes("تصاویر") ||
+                !urduChrome.explore.includes("اکثر پوچھے گئے سوالات") ||
+                !urduChrome.buyers.includes("مصنوعات کی خصوصیات") ||
+                urduChrome.backToTop !== "اوپر جائیں") {
+              errors.push("Urdu header / breadcrumbs / footer translation or RTL failed: " + JSON.stringify(urduChrome));
+            }
+            await page.locator('.header-actions [data-language="en"]').click();
+            await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+            if (!(await page.locator(".breadcrumbs").isHidden())) errors.push("Home page should not display breadcrumbs");
+
+            await page.goto(process.env.BASE_URL + "about.html", { waitUntil: "networkidle" });
+            const footerLinks = await page.locator(".site-footer a").evaluateAll(links => links.map(a => a.getAttribute("href")));
+            for (const href of footerLinks) {
+              if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("https://")) continue;
+              const target = new URL(href, location.href);
+              const response = await page.request.get(target.href);
+              if (!response.ok()) errors.push("Footer link failed: " + href + " (" + response.status() + ")");
+            }
+            if (!footerLinks.includes("#top")) errors.push("Footer Back to top link missing");
+            if (!footerLinks.includes("gallery.html") || !footerLinks.includes("faq.html")) errors.push("Footer Explore links missing Gallery / FAQ");
+            if (!footerLinks.includes("faq.html#buyer-questions") || !footerLinks.includes("quality.html#product-specifications")) {
+              errors.push("For Buyers links missing buyer questions / product features anchors");
+            }
+
             await page.goto(process.env.BASE_URL + "products.html", { waitUntil: "networkidle" });
             await page.locator("#filterSearch").fill("IRRI-6");
             await page.waitForTimeout(150);
