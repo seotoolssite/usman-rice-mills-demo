@@ -13,7 +13,7 @@
     if (cp) {
       D.quality.checkpoints.forEach(function (c) {
         cp.appendChild(el("article", { class: "quality-card" }, [
-          el("h3", { text: c.title }),
+          el("h3", null, [c.title, D.DEMO_MODE && c.verified !== true ? UI.sampleBadge() : null]),
           el("p", { text: c.description })
         ]));
       });
@@ -23,7 +23,7 @@
     if (vocab) {
       D.quality.vocabulary.forEach(function (v) {
         vocab.appendChild(el("li", null, [
-          el("span", { class: "vocab-list__term", text: v.term }),
+          el("span", { class: "vocab-list__term" }, [v.term, D.DEMO_MODE && v.verified !== true ? UI.sampleBadge() : null]),
           el("span", { class: "vocab-list__desc", text: v.description })
         ]));
       });
