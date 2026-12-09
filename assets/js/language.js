@@ -214,8 +214,22 @@ Object.assign(T,{
 "©":"©"
 });
 
+
+Object.assign(T,{
+"Switch to Urdu":"اردو میں دیکھیں",
+"Rice enquiry":"چاول کے بارے میں درخواست",
+"Quick contact":"فوری رابطہ",
+"Map showing Usman Rice Mills location":"عثمان رائس ملز کا مقام دکھانے والا نقشہ",
+"View all products":"تمام مصنوعات دیکھیں",
+"Request failed":"درخواست مکمل نہیں ہو سکی",
+"This article is demonstration content for the website. It is general industry information and does not state the specifications or capabilities of any particular mill.":"یہ مضمون ویب سائٹ کے ڈیمو کے لیے ہے۔ اس میں عام صنعتی معلومات دی گئی ہیں، کسی خاص مل کی تفصیلات یا صلاحیتوں کا دعویٰ نہیں کیا گیا۔",
+"Assalam-o-Alaikum. I would like to enquire about":"السلام علیکم۔ میں اس پروڈکٹ کے بارے میں معلومات لینا چاہتا/چاہتی ہوں:",
+"Rice milling and processing in":"چاول کی ملنگ اور پروسیسنگ",
+"©":"©"
+});
+
 function normal(s){return String(s||"").replace(/\s+/g," ").trim();}
-function translate(s){var k=normal(s),m;if(Object.prototype.hasOwnProperty.call(T,k))return T[k];if((m=k.match(/^Sizes:\s*(.*)$/)))return "سائز: "+m[1];if((m=k.match(/^View (.+) products$/)))return "دیکھیں "+(T[m[1]]||m[1])+" کی مصنوعات";if((m=k.match(/^Showing (\d+) of (\d+) sample products$/)))return "کل "+m[2]+" میں سے "+m[1]+" نمونہ مصنوعات دکھائی جا رہی ہیں";if((m=k.match(/^Open image:\s*(.*)$/)))return "تصویر کھولیں: "+(T[m[1]]||m[1]);if((m=k.match(/^Call\s+(.+)$/)))return "کال کریں "+m[1];return null;}
+function translate(s){var k=normal(s),m;if(Object.prototype.hasOwnProperty.call(T,k))return T[k];if((m=k.match(/^Sizes:\s*(.*)$/)))return "سائز: "+m[1];if((m=k.match(/^View (.+) products$/)))return "دیکھیں "+(T[m[1]]||m[1])+" کی مصنوعات";if((m=k.match(/^Showing (\d+) of (\d+) sample products$/)))return "کل "+m[2]+" میں سے "+m[1]+" نمونہ مصنوعات دکھائی جا رہی ہیں";if((m=k.match(/^Open image:\s*(.*)$/)))return "تصویر کھولیں: "+(T[m[1]]||m[1]);if((m=k.match(/^Call\s+(.+)$/)))return "کال کریں "+m[1];if((m=k.match(/^Rice milling and processing in (.+)\. Trade enquiries for traders, wholesalers, distributors and commercial buyers\.$/)))return m[1]+" میں چاول کی ملنگ اور پروسیسنگ۔ تاجروں، ہول سیل فروشوں، ڈسٹری بیوٹرز اور کاروباری خریداروں کے لیے رابطے کی سہولت۔";if((m=k.match(/^Assalam-o-Alaikum\. I would like to enquire about (.+)$/)))return "السلام علیکم۔ میں "+m[1]+" کے بارے میں معلومات لینا چاہتا/چاہتی ہوں۔";if((m=k.match(/^© (\d{4}) Usman Rice Mills\. All rights reserved\.$/)))return "© "+m[1]+" عثمان رائس ملز۔ جملہ حقوق محفوظ ہیں۔";return null;}
 function textNode(n){if(!textOriginal.has(n))textOriginal.set(n,n.nodeValue);var src=textOriginal.get(n);if(lang==="en"){if(n.nodeValue!==src)n.nodeValue=src;return;}var v=translate(src);if(v!==null){var a=(src.match(/^\s*/)||[""])[0],b=(src.match(/\s*$/)||[""])[0],next=a+v+b;if(n.nodeValue!==next)n.nodeValue=next;}}
 function attributeTree(root){var names=["placeholder","title","aria-label","alt","content"],els=[];if(root.nodeType===1)els.push(root);if(root.querySelectorAll)els=els.concat(Array.prototype.slice.call(root.querySelectorAll("*")));els.forEach(function(el){names.forEach(function(name){if(!el.hasAttribute(name))return;var store=attrOriginal.get(el);if(!store){store={};attrOriginal.set(el,store);}if(!(name in store))store[name]=el.getAttribute(name);var src=store[name],v=lang==="en"?src:translate(src);if(v!==null)el.setAttribute(name,v);});});}
 function tree(root){if(!root)return;if(root.nodeType===3){textNode(root);return;}if(root.nodeType!==1&&root.nodeType!==9)return;if(root.nodeType===1&&/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(root.tagName))return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n=[];while(w.nextNode())n.push(w.currentNode);n.forEach(function(x){if(x.parentElement&&!/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/i.test(x.parentElement.tagName))textNode(x);});attributeTree(root);}
