@@ -1325,3 +1325,27 @@ main { display: block; }
   body { padding-bottom: 0 !important; }
   .card, .form-card { box-shadow: none; }
 }
+
+
+/* Urdu language typography and right-to-left layout */
+html[dir="rtl"] body,html[dir="rtl"] button,html[dir="rtl"] input,html[dir="rtl"] select,html[dir="rtl"] textarea{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",Tahoma,serif}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .skip-link{left:auto;right:1rem}
+html[dir="rtl"] .brand{margin-right:0;margin-left:auto}
+html[dir="rtl"] ul,html[dir="rtl"] ol{padding-left:0;padding-right:1.15em}
+html[dir="rtl"] .check-list,html[dir="rtl"] .footer-links,html[dir="rtl"] .footer-contact,html[dir="rtl"] .not-found__links{padding-right:0}
+html[dir="rtl"] .footer-grid,html[dir="rtl"] .contact-grid,html[dir="rtl"] .split,html[dir="rtl"] .grid,html[dir="rtl"] .hero__inner,html[dir="rtl"] .site-header__inner{direction:rtl}
+html[dir="rtl"] .btn-row,html[dir="rtl"] .form-grid,html[dir="rtl"] .mobile-cta{direction:rtl}
+html[dir="rtl"] .eyebrow,html[dir="rtl"] .brand__tag,html[dir="rtl"] .brand__name,html[dir="rtl"] .badge{letter-spacing:0}
+html[dir="rtl"] .link-arrow::after{content:"←"}
+html[dir="rtl"] .breadcrumbs ol{padding-right:0}
+html[dir="rtl"] .lang-switch{direction:ltr}
+html[dir="rtl"] .field,html[dir="rtl"] .field input,html[dir="rtl"] .field select,html[dir="rtl"] .field textarea,html[dir="rtl"] .accordion__btn,html[dir="rtl"] .spec-table th{text-align:right}
+html[dir="rtl"] input[type="tel"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="number"]{direction:ltr;text-align:left}
+html[dir="rtl"] .lightbox__bar,html[dir="rtl"] .product-spec-mini li{direction:rtl}
+html[dir="rtl"] .lightbox__controls{direction:ltr}
+html[dir="rtl"] .mobile-panel ul{padding-right:0}
+html[dir="rtl"] .footer-bottom,html[dir="rtl"] .footer-grid>*,html[dir="rtl"] .article-body,html[dir="rtl"] .stat-card,html[dir="rtl"] .notice-strip,html[dir="rtl"] .demo-note{text-align:right}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .page-title{letter-spacing:0;line-height:1.7}
+html[dir="rtl"] .display{line-height:1.8}
+html[dir="rtl"] .mobile-panel a{text-align:right}

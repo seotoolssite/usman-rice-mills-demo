@@ -86,7 +86,7 @@ const SITE_DATA = {
     default: "en",
     available: ["en", "ur"],
     labels: { en: "English", ur: "اردو" },
-    urduReady: false            // jab Urdu content supply ho jaye to true
+    urduReady: true             // Urdu translation is enabled
   },
 
   /* ------------------------------------------------------------- products */

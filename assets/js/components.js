@@ -167,6 +167,7 @@
     }));
 
     var actions = el("div", { class: "mobile-panel__actions" }, [
+      buildLangSwitch(),
       el("a", { class: "btn btn--block", href: "contact.html#quote", text: "Request a quote" }),
       el("a", { class: "btn btn--outline btn--block", href: telHref(), text: "Call " + DATA.contact.phone })
     ]);
@@ -181,13 +182,14 @@
     var en = el("button", {
       type: "button",
       "aria-pressed": "true",
+      "data-language": "en",
       text: DATA.language.labels.en
     });
     var ur = el("button", {
       type: "button",
       "aria-pressed": "false",
-      disabled: DATA.language.urduReady ? null : "disabled",
-      title: DATA.language.urduReady ? "Switch to Urdu" : "Urdu content will be added when supplied",
+      title: "Switch to Urdu",
+      "data-language": "ur",
       text: DATA.language.labels.ur
     });
     var wrap = el("div", { class: "lang-switch", role: "group", "aria-label": "Language" }, [en, ur]);
@@ -196,12 +198,7 @@
       en.setAttribute("aria-pressed", "true");
       ur.setAttribute("aria-pressed", "false");
     });
-    if (DATA.language.urduReady) {
-      ur.addEventListener("click", function () {
-        ur.setAttribute("aria-pressed", "true");
-        en.setAttribute("aria-pressed", "false");
-      });
-    }
+
     return wrap;
   }
 
@@ -391,4 +388,10 @@
   };
 
   ready(init);
+
+  // Load bilingual support on every page without changing individual page scripts.
+  var languageScript = document.createElement("script");
+  languageScript.src = "assets/js/language.js";
+  languageScript.async = false;
+  document.head.appendChild(languageScript);
 })();
