@@ -125,6 +125,7 @@
 
     var actions = el("div", { class: "header-actions" }, [
       buildLangSwitch(),
+      buildThemeToggle(),
       el("a", { class: "btn btn--sm", href: "contact.html#quote", text: "Request a quote" })
     ]);
 
@@ -168,6 +169,7 @@
 
     var actions = el("div", { class: "mobile-panel__actions" }, [
       buildLangSwitch(),
+      buildThemeToggle(),
       el("a", { class: "btn btn--block", href: "contact.html#quote", text: "Request a quote" }),
       el("a", { class: "btn btn--outline btn--block", href: telHref(), text: "Call " + DATA.contact.phone })
     ]);
@@ -175,6 +177,12 @@
     return el("div", { class: "mobile-panel", id: "mobilePanel" }, [
       el("div", { class: "container" }, [list, actions])
     ]);
+  }
+
+  function buildThemeToggle() {
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    var button=el("button",{type:"button",class:"theme-toggle","aria-label":"Toggle dark mode",title:"Toggle dark mode","aria-pressed":dark?"true":"false",text:dark?"☀":"☾"});
+    button.addEventListener("click",function(){var next=document.documentElement.getAttribute("data-theme")!=="dark";document.documentElement.setAttribute("data-theme",next?"dark":"light");button.setAttribute("aria-pressed",next?"true":"false");button.setAttribute("aria-label",next?"Switch to light mode":"Switch to dark mode");button.title=next?"Switch to light mode":"Switch to dark mode";button.textContent=next?"☀":"☾";try{localStorage.setItem("urm-theme",next?"dark":"light");}catch(e){}});return button;
   }
 
   function buildLangSwitch() {
