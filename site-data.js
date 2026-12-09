@@ -473,12 +473,12 @@ const SITE_DATA = {
 
   /* ----------------------------------------------------------- whyChooseUs */
   whyChooseUs: [
-    { title: "Specification-first enquiries", text: "Every enquiry is captured with variety, form, specification, packing and destination so nothing is assumed." },
-    { title: "Clear product information",     text: "Product pages present specification fields in readable text rather than hiding them inside an image or PDF." },
-    { title: "Structured packing options",    text: "Packing formats and sizes are presented as a catalogue so buyers can state a preference up front." },
-    { title: "Written quotations",            text: "Quotations are prepared against the written requirement, not a verbal estimate." },
-    { title: "Sample discussion",             text: "Buyers can request a sample review before committing to a full order." },
-    { title: "Direct contact routes",         text: "Phone, WhatsApp and email are one tap away on every page, including mobile." }
+    { verified: false, title: "Specification-first enquiries", text: "Every enquiry is captured with variety, form, specification, packing and destination so nothing is assumed." },
+    { verified: false, title: "Clear product information",     text: "Product pages present specification fields in readable text rather than hiding them inside an image or PDF." },
+    { verified: false, title: "Structured packing options",    text: "Packing formats and sizes are presented as a catalogue so buyers can state a preference up front." },
+    { verified: false, title: "Written quotations",            text: "Quotations are prepared against the written requirement, not a verbal estimate." },
+    { verified: false, title: "Sample discussion",             text: "Buyers can request a sample review before committing to a full order." },
+    { verified: false, title: "Direct contact routes",         text: "Phone, WhatsApp and email are one tap away on every page, including mobile." }
   ],
 
   /* ----------------------------------------------------------------- blog */
