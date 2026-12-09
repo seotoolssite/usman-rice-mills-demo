@@ -1,0 +1,136 @@
+name: Browser Smoke Tests
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out deployed source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install isolated Playwright test dependency
+        run: npm install --prefix /tmp/urm-playwright --no-save playwright@1.56.1
+
+      - name: Install Chromium
+        run: /tmp/urm-playwright/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Test published pages and interactions
+        env:
+          NODE_PATH: /tmp/urm-playwright/node_modules
+          BASE_URL: https://seotoolssite.github.io/usman-rice-mills-demo/
+        run: |
+          node <<'NODE'
+          const { chromium } = require("playwright");
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const errors = [];
+            const pages = [
+              "index.html", "about.html", "products.html",
+              "product-detail.html?id=super-kernel-basmati-white",
+              "processing.html", "facilities.html", "quality.html",
+              "packaging.html", "gallery.html", "faq.html", "contact.html",
+              "blog.html", "article-template.html?slug=reading-a-rice-specification",
+              "404.html"
+            ];
+            const widths = [360, 390, 768, 1024, 1440];
+            const page = await browser.newPage();
+
+            page.on("pageerror", error => errors.push("Runtime: " + error.message));
+            page.on("console", message => {
+              if (message.type() === "error") errors.push("Console: " + message.text());
+            });
+
+            for (const width of widths) {
+              await page.setViewportSize({ width, height: 900 });
+              for (const file of pages) {
+                const response = await page.goto(process.env.BASE_URL + file, {
+                  waitUntil: "networkidle",
+                  timeout: 30000
+                });
+                if (!response || response.status() !== 200) {
+                  errors.push(width + "px " + file + ": HTTP " + (response ? response.status() : "no response"));
+                  continue;
+                }
+                await page.waitForTimeout(100);
+                const layout = await page.evaluate(() => ({
+                  viewport: window.innerWidth,
+                  document: document.documentElement.scrollWidth,
+                  title: document.title
+                }));
+                if (!layout.title) errors.push(width + "px " + file + ": missing document title");
+                if (layout.document > layout.viewport + 2) {
+                  errors.push(width + "px " + file + ": horizontal overflow " + layout.document + "px");
+                }
+                if (width <= 390 && !(await page.locator("[data-mobile-cta] .mobile-cta").count())) {
+                  errors.push(width + "px " + file + ": mobile CTA missing");
+                }
+              }
+            }
+
+            await page.setViewportSize({ width: 390, height: 844 });
+
+            await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+            const menu = page.locator(".nav-toggle");
+            await menu.click();
+            if (await menu.getAttribute("aria-expanded") !== "true") errors.push("Mobile menu did not open");
+            await page.keyboard.press("Escape");
+            if (await menu.getAttribute("aria-expanded") !== "false") errors.push("Mobile menu did not close with Escape");
+
+            await page.goto(process.env.BASE_URL + "products.html", { waitUntil: "networkidle" });
+            await page.locator("#filterSearch").fill("IRRI-6");
+            await page.waitForTimeout(150);
+            if (!(await page.locator("[data-product-grid] > *").count())) errors.push("Product search returned no matching cards");
+
+            await page.goto(process.env.BASE_URL + "product-detail.html?id=super-kernel-basmati-white", { waitUntil: "networkidle" });
+            if (!(await page.locator("[data-product-detail]").innerText()).trim()) errors.push("Product detail did not render");
+
+            await page.goto(process.env.BASE_URL + "gallery.html", { waitUntil: "networkidle" });
+            await page.locator(".gallery-item").first().click();
+            if (!(await page.locator("[data-lightbox]").isVisible())) errors.push("Gallery lightbox did not open");
+            await page.keyboard.press("ArrowRight");
+            await page.keyboard.press("Escape");
+            if (await page.locator("[data-lightbox]").isVisible()) errors.push("Gallery lightbox did not close with Escape");
+
+            await page.goto(process.env.BASE_URL + "faq.html", { waitUntil: "networkidle" });
+            const firstFaq = page.locator(".accordion__btn").first();
+            await firstFaq.click();
+            if (await firstFaq.getAttribute("aria-expanded") !== "true") errors.push("FAQ accordion did not expand");
+
+            await page.goto(process.env.BASE_URL + "contact.html", { waitUntil: "networkidle" });
+            await page.locator("#qName").fill("Demo Buyer");
+            await page.locator("#qPhone").fill("03000000000");
+            await page.locator("#qEmail").fill("buyer@example.test");
+            await page.locator("#qMessage").fill("Please share the sample product specification.");
+            await page.locator("[data-submit-btn]").click();
+            const status = await page.locator("[data-form-status]").innerText();
+            if (!status.includes("Form is not connected yet")) errors.push("Contact form did not show the disconnected fallback");
+            if (!(await page.locator("[data-form-status] a").count())) errors.push("Contact form fallback links missing");
+
+            await browser.close();
+            if (errors.length) {
+              console.error(errors.join("\\n"));
+              process.exit(1);
+            }
+            console.log("PASS: all pages, five viewport widths, mobile menu, product search/detail, gallery keyboard lightbox, FAQ accordion and contact fallback.");
+          })().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
