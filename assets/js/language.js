@@ -161,6 +161,59 @@ Object.assign(T,{
 "DEMO CONTENT — product ranges, specifications, facilities, certifications, capacity, contact details and availability require confirmation from the business.":"ڈیمو مواد — مصنوعات، تفصیلات، سہولیات، سرٹیفکیٹس، صلاحیت، رابطے اور دستیابی کی معلومات کاروبار سے تصدیق کے بعد شامل کی جائیں گی۔"
 });
 
+
+Object.assign(T,{
+"Arifwala, Punjab · Pakistan":"عارف والا، پنجاب · پاکستان",
+"Mill & rice photography":"مل اور چاول کی تصاویر",
+"See the process":"پروسیسنگ دیکھیں",
+"Paddy / mill interior":"دھان / مل کا اندرونی حصہ",
+"Product categories":"مصنوعات کی اقسام",
+"From grain to greatness":"دانے سے بہترین معیار تک",
+"View the full process":"مکمل طریقہ کار دیکھیں",
+"Explore facilities":"سہولیات دیکھیں",
+"Specifications & quality":"تفصیلات اور معیار",
+"Sample inspection":"نمونے کی جانچ",
+"Working with us":"ہمارے ساتھ کام کریں",
+"Buyer enquiry":"خریدار کی درخواست",
+"Open full gallery":"تمام تصاویر دیکھیں",
+"All questions":"تمام سوالات",
+"A rice milling business built for trade buyers.":"چاول کی مل جو کاروباری خریداروں کی ضروریات کے مطابق کام کرتی ہے۔",
+"Usman Rice Mills works with paddy and finished rice from Arifwala, Punjab — serving traders, wholesalers, distributors and commercial buyers who need specification-led supply.":"عثمان رائس ملز عارف والا، پنجاب میں دھان اور تیار چاول کی پروسیسنگ کا کام کرتی ہے۔ یہ ان تاجروں، ہول سیل فروشوں، ڈسٹری بیوٹرز اور کاروباری خریداروں کے لیے ہے جنہیں واضح تفصیلات کے مطابق سپلائی درکار ہوتی ہے۔",
+"Where the mill sits and how enquiries are handled.":"مل کہاں واقع ہے اور درخواستوں پر کیسے کام ہوتا ہے۔",
+"Product pages present specification fields in readable text.":"مصنوعات کے صفحات پر ضروری تفصیلات واضح الفاظ میں دی جاتی ہیں۔",
+"Packing formats are listed as a structured catalogue.":"پیکنگ کی اقسام کو ترتیب سے فہرست کی صورت میں دکھایا گیا ہے۔",
+"Enquiries capture the requirement in one step.":"درخواست میں تمام ضروری معلومات ایک ہی بار لی جاتی ہیں۔",
+"Quotations are prepared against the written requirement.":"قیمت تحریری ضرورت کے مطابق بتائی جاتی ہے۔",
+"The stages described here are standard rice-milling reference points. They do not state that a particular machine or line exists at this mill. The actual route depends on the variety, the product form and the mill configuration.":"یہ مراحل چاول کی ملنگ کے عام طریقے کی وضاحت کرتے ہیں۔ اس کا مطلب یہ نہیں کہ یہ مخصوص مشینیں اس مل میں موجود ہیں۔ اصل طریقہ چاول کی قسم، پروڈکٹ اور مل کے نظام کے مطابق ہوتا ہے۔",
+"Specifications in writing, checkpoints through the process.":"تحریری تفصیلات اور ہر مرحلے پر معیار کی جانچ۔",
+"Rice quality is discussed in measurable terms. This page lists the checkpoints and the vocabulary used when a specification is agreed, so an enquiry can be matched against a written requirement.":"چاول کے معیار کو ناپے جانے والے پیمانوں سے جانچا جاتا ہے۔ اس صفحے پر جانچ کے نکات اور ضروری اصطلاحات درج ہیں تاکہ درخواست کو تحریری ضرورت کے مطابق دیکھا جا سکے۔",
+"Checkpoints":"جانچ کے نکات",
+"Where checks sit in the process.":"پروسیسنگ کے دوران جانچ کے مراحل۔",
+"Checkpoint descriptions are illustrative for this demo and will be confirmed by the client.":"جانچ کے مراحل کی یہ تفصیل ڈیمو کے لیے ہے اور کلائنٹ سے تصدیق کے بعد حتمی ہوگی۔",
+"Buyer vocabulary":"خریداروں کے لیے اصطلاحات",
+"The five terms a specification sheet is built on.":"تفصیلات کی شیٹ میں استعمال ہونے والی پانچ اصطلاحات۔",
+"These definitions are general industry terminology, not values for any specific product.":"یہ عام صنعتی اصطلاحات کی وضاحت ہے، کسی خاص پروڈکٹ کی تفصیلات نہیں۔",
+"Certifications":"سرٹیفکیٹس",
+"Documents are published only when evidence exists.":"دستاویزات صرف تصدیق شدہ ثبوت ملنے پر شامل کی جائیں گی۔",
+"Certification details pending":"سرٹیفکیٹس کی معلومات کا انتظار ہے",
+"Ask about documents":"دستاویزات کے بارے میں پوچھیں",
+"Have a specification in hand?":"کیا آپ کے پاس مطلوبہ تفصیلات موجود ہیں؟",
+"Send the values you need and the team will confirm what can be matched.":"اپنی مطلوبہ تفصیلات بھیجیں۔ ہماری ٹیم بتائے گی کہ ان کے مطابق کیا فراہم کیا جا سکتا ہے۔",
+"Send your specification":"اپنی تفصیلات بھیجیں",
+"Format, size and branding — decided with the quotation.":"پیکنگ کی قسم، سائز اور برانڈنگ — قیمت کے ساتھ طے ہوں گے۔",
+"Packing affects cost, handling and presentation. The formats below are presented as a catalogue so buyers can state a preference in the first enquiry rather than after the price.":"پیکنگ سے قیمت، مال سنبھالنے اور پیشکش پر اثر پڑتا ہے۔ نیچے اقسام کی فہرست دی گئی ہے تاکہ خریدار قیمت معلوم کرتے وقت ہی اپنی پسند بتا سکیں۔",
+"Packaging formats and sizes listed here are sample catalogue categories, not confirmed offerings. Availability is confirmed per order.":"یہاں دی گئی پیکنگ کی اقسام اور سائز صرف ڈیمو کی مثالیں ہیں، حتمی پیشکش نہیں۔ دستیابی ہر آرڈر پر کنفرم ہوگی۔",
+"Enquiry pathways":"درخواست کے طریقے",
+"Bulk, private label and sample requests.":"بڑی مقدار، اپنے برانڈ کی پیکنگ اور نمونے کی درخواستیں۔",
+"Service descriptions are illustrative for this demonstration.":"سروسز کی یہ تفصیل صرف ڈیمو کے لیے ہے۔",
+"Discuss packaging":"پیکنگ کے بارے میں بات کریں",
+"Buyer notes":"خریداروں کے لیے معلومات",
+"White":"سفید","Steam":"اسٹیم","Sella / Parboiled":"سیلا / پاربوائلڈ","Brown":"براؤن",
+"Double polished (sample)":"دوہری پالش (نمونہ)","Polished (sample)":"پالش شدہ (نمونہ)","Sella / parboiled finish (sample)":"سیلا / پاربوائلڈ شکل (نمونہ)","Unpolished, bran retained (sample)":"بغیر پالش، بھوسی برقرار (نمونہ)",
+"From grain to greatness":"دانے سے بہترین معیار تک",
+"©":"©"
+});
+
 function normal(s){return String(s||"").replace(/\s+/g," ").trim();}
 function translate(s){var k=normal(s),m;if(Object.prototype.hasOwnProperty.call(T,k))return T[k];if((m=k.match(/^Sizes:\s*(.*)$/)))return "سائز: "+m[1];if((m=k.match(/^View (.+) products$/)))return "دیکھیں "+(T[m[1]]||m[1])+" کی مصنوعات";if((m=k.match(/^Showing (\d+) of (\d+) sample products$/)))return "کل "+m[2]+" میں سے "+m[1]+" نمونہ مصنوعات دکھائی جا رہی ہیں";if((m=k.match(/^Open image:\s*(.*)$/)))return "تصویر کھولیں: "+(T[m[1]]||m[1]);if((m=k.match(/^Call\s+(.+)$/)))return "کال کریں "+m[1];return null;}
 function textNode(n){if(!textOriginal.has(n))textOriginal.set(n,n.nodeValue);var src=textOriginal.get(n);if(lang==="en"){if(n.nodeValue!==src)n.nodeValue=src;return;}var v=translate(src);if(v!==null){var a=(src.match(/^\s*/)||[""])[0],b=(src.match(/\s*$/)||[""])[0],next=a+v+b;if(n.nodeValue!==next)n.nodeValue=next;}}
