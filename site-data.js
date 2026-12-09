@@ -76,9 +76,13 @@ const SITE_DATA = {
     { label: "Facilities",  href: "facilities.html",  key: "facilities" },
     { label: "Quality",     href: "quality.html",     key: "quality" },
     { label: "Packaging",   href: "packaging.html",   key: "packaging" },
-    { label: "Gallery",     href: "gallery.html",     key: "gallery" },
-    { label: "FAQ",         href: "faq.html",         key: "faq" },
     { label: "Contact",     href: "contact.html",     key: "contact" }
+  ],
+
+  /* Footer links intentionally separate from the compact primary navigation. */
+  footerExplore: [
+    { label: "Gallery", href: "gallery.html" },
+    { label: "FAQ", href: "faq.html" }
   ],
 
   /* ------------------------------------------------------------- language */
