@@ -401,7 +401,7 @@
 
   // Load bilingual support on every page without changing individual page scripts.
   var languageScript = document.createElement("script");
-  languageScript.src = /\\/(en|ur)\\//.test(window.location.pathname) ? "../assets/js/language.js" : "assets/js/language.js";
+  languageScript.src = /\/(en|ur)\//.test(window.location.pathname) ? "../assets/js/language.js" : "assets/js/language.js";
   languageScript.async = false;
   document.head.appendChild(languageScript);
 })();
