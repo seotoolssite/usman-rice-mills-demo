@@ -371,6 +371,7 @@
 
   /* ----------------------------------------------------------------- init */
   function init() {
+    try { if (localStorage.getItem("urm-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
     if (!DATA) {
       console.error("SITE_DATA missing. Load site-data.js before components.js.");
       return;
@@ -400,7 +401,7 @@
 
   // Load bilingual support on every page without changing individual page scripts.
   var languageScript = document.createElement("script");
-  languageScript.src = "assets/js/language.js";
+  languageScript.src = /\\/(en|ur)\\//.test(window.location.pathname) ? "../assets/js/language.js" : "assets/js/language.js";
   languageScript.async = false;
   document.head.appendChild(languageScript);
 })();
