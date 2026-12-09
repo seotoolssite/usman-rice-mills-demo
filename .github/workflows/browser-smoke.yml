@@ -226,6 +226,7 @@ jobs:
             const mobileFooterColumns = await page.locator(".footer-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
             if (mobileFooterColumns !== 1) errors.push("Mobile footer should stack into one readable column");
 
+            await page.setViewportSize({ width: 1440, height: 900 });
             await page.goto(process.env.BASE_URL + "about.html", { waitUntil: "networkidle" });
             let breadcrumbState = await page.locator(".breadcrumbs").evaluate(nav => {
               const list = nav.querySelector("ol");
