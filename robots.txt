@@ -1,7 +1,7 @@
 # Usman Rice Mills — demo site
-# Replace the sitemap URL with the live domain before deployment.
+# Sitemap for the public GitHub Pages demo.
 
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://seotoolssite.github.io/usman-rice-mills-demo/sitemap.xml
