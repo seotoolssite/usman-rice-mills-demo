@@ -1,0 +1,69 @@
+name: Static Site Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        run: |
+          set -eu
+          node --check site-data.js
+          find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Check local HTML references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          root = Path(".")
+          failures = []
+
+          class ReferenceParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.references = []
+
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  for key in ("href", "src"):
+                      value = values.get(key, "").strip()
+                      if value:
+                          self.references.append(value)
+
+          for page in sorted(root.glob("*.html")):
+              parser = ReferenceParser()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for value in parser.references:
+                  if value.startswith(("#", "http://", "https://", "mailto:", "tel:", "data:", "javascript:")):
+                      continue
+                  target = value.split("#", 1)[0].split("?", 1)[0]
+                  if not target:
+                      continue
+                  resolved = (root / target.lstrip("/")) if target.startswith("/") else (page.parent / target)
+                  if not resolved.exists():
+                      failures.append(f"{page}: missing {value}")
+
+          if failures:
+              print("\\n".join(failures))
+              sys.exit(1)
+          print("All local HTML href/src references resolve.")
+          PY
