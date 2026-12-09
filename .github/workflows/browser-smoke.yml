@@ -1,17 +1,15 @@
 name: Browser Smoke Tests
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
     branches: [main]
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   browser-smoke:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out deployed source
@@ -23,6 +21,26 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - name: Wait for the matching GitHub Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for attempt in $(seq 1 30); do
+            state=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&per_page=20" | python3 -c 'import json,sys; runs=[r for r in json.load(sys.stdin).get("workflow_runs",[]) if r.get("name")=="pages build and deployment"]; r=max(runs,key=lambda x:x.get("created_at","")) if runs else None; print("success" if r and r.get("status")=="completed" and r.get("conclusion")=="success" else "failure" if r and r.get("status")=="completed" else "pending")')
+            if [ "$state" = "success" ]; then
+              echo "Pages deployment succeeded for $GITHUB_SHA."
+              exit 0
+            fi
+            if [ "$state" = "failure" ]; then
+              echo "Pages deployment failed for $GITHUB_SHA."
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "Timed out waiting for GitHub Pages deployment."
+          exit 1
 
       - name: Install isolated Playwright test dependency
         run: npm install --prefix /tmp/urm-playwright --no-save playwright@1.56.1
