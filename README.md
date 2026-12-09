@@ -13,8 +13,13 @@ This is a demonstration project. Product examples and all unverified business de
 ## Main sections
 Home, About, Products, Processing, Facilities, Quality, Packaging, Gallery, FAQ and Contact.
 
-## Preview
-Enable GitHub Pages from Settings → Pages, selecting the main branch and repository root.
+## Live preview
+https://seotoolssite.github.io/usman-rice-mills-demo/
 
-## Before going live
+The demo is published with GitHub Pages from the `main` branch root.
+
+## Automated checks
+A GitHub Actions workflow checks JavaScript syntax and local HTML references on pushes to `main` and pull requests.
+
+## Before client handover
 Replace sample product information, contact details, facility imagery and any other unverified content with client-approved information. Test every page and enquiry route on desktop and mobile.
