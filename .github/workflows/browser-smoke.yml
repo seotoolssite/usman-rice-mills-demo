@@ -127,6 +127,15 @@ jobs:
             if (languageState.heading !== "چاول کی ملنگ خریدار کی طے شدہ ضرورت کے مطابق۔") {
               errors.push("Home page heading was not translated into Urdu: " + languageState.heading);
             }
+            await page.reload({ waitUntil: "networkidle" });
+            const reloadLanguage = await page.evaluate(() => ({
+              lang: document.documentElement.lang,
+              dir: document.documentElement.dir,
+              saved: localStorage.getItem("urm-language")
+            }));
+            if (reloadLanguage.lang !== "ur" || reloadLanguage.dir !== "rtl" || reloadLanguage.saved !== "ur") {
+              errors.push("Urdu preference did not persist after a page reload");
+            }
 
             const urduPages = [
               "about.html", "products.html", "product-detail.html?id=super-kernel-basmati-white",
@@ -141,6 +150,23 @@ jobs:
                 dir: document.documentElement.dir
               }));
               if (state.lang !== "ur" || state.dir !== "rtl") errors.push(file + ": Urdu preference did not persist across pages");
+            }
+
+            // Check RTL overflow at tablet and narrow-mobile widths on key buyer pages.
+            for (const width of [360, 768, 1024]) {
+              await page.setViewportSize({ width, height: 900 });
+              for (const file of ["index.html", "products.html", "contact.html", "faq.html"]) {
+                await page.goto(process.env.BASE_URL + file, { waitUntil: "networkidle" });
+                const rtlLayout = await page.evaluate(() => ({
+                  lang: document.documentElement.lang,
+                  dir: document.documentElement.dir,
+                  overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+                  controls: document.querySelectorAll("[data-language]").length
+                }));
+                if (rtlLayout.lang !== "ur" || rtlLayout.dir !== "rtl") errors.push(file + ": RTL direction missing at " + width + "px");
+                if (rtlLayout.overflow) errors.push(file + ": horizontal overflow in Urdu at " + width + "px");
+                if (rtlLayout.controls < 2) errors.push(file + ": language controls missing at " + width + "px");
+              }
             }
 
             await page.setViewportSize({ width: 390, height: 844 });
