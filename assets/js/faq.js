@@ -22,7 +22,7 @@
         "aria-expanded": "false",
         "aria-controls": panelId
       }, [
-        el("span", { text: faq.q }),
+        el("span", null, [faq.q, D.DEMO_MODE && faq.verified !== true ? UI.sampleBadge() : null]),
         el("span", { class: "accordion__icon", "aria-hidden": "true" })
       ]);
 
