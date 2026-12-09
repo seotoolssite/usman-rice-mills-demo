@@ -345,56 +345,56 @@ const SITE_DATA = {
     note:
       "General rice-milling process. The actual route at any mill depends on the rice variety, product form and mill configuration. Stages shown here are industry reference points, not a statement of this mill's equipment.",
     homeSteps: [
-      { title: "Paddy intake",        text: "Paddy is received, weighed and checked before it enters the process." },
-      { title: "Cleaning & drying",   text: "Field debris is removed and paddy is brought to a suitable moisture condition." },
-      { title: "Milling & polishing", text: "Husk and bran layers are removed according to the required product form." },
-      { title: "Grading & sorting",   text: "Grain length is graded and discoloured kernels are removed optically." },
-      { title: "Packing & dispatch",  text: "Finished rice is packed to the agreed format and prepared for dispatch." }
+      { verified: false, title: "Paddy intake",        text: "Paddy is received, weighed and checked before it enters the process." },
+      { verified: false, title: "Cleaning & drying",   text: "Field debris is removed and paddy is brought to a suitable moisture condition." },
+      { verified: false, title: "Milling & polishing", text: "Husk and bran layers are removed according to the required product form." },
+      { verified: false, title: "Grading & sorting",   text: "Grain length is graded and discoloured kernels are removed optically." },
+      { verified: false, title: "Packing & dispatch",  text: "Finished rice is packed to the agreed format and prepared for dispatch." }
     ],
     stages: [
-      { order: 1,  title: "Paddy intake & selection",     description: "Incoming paddy is recorded, sampled and checked for visible defects before acceptance." },
-      { order: 2,  title: "Pre-cleaning",                 description: "Straw, stones, dust and other field material are separated from the grain." },
-      { order: 3,  title: "Drying / conditioning",        description: "Paddy moisture is brought to a level suitable for safe storage or processing." },
-      { order: 4,  title: "Steaming / parboiling (optional)", description: "A hydrothermal step used only for products that require sella or parboiled characteristics." },
-      { order: 5,  title: "Dehusking",                    description: "The outer husk is removed to expose the brown rice kernel." },
-      { order: 6,  title: "Paddy separation",             description: "Unhusked grains are separated from the dehusked rice and returned to the process." },
-      { order: 7,  title: "Milling / whitening",          description: "Bran layers are removed progressively to reach the required whiteness and finish." },
-      { order: 8,  title: "Polishing",                    description: "The grain surface is refined to the agreed polish level and appearance." },
-      { order: 9,  title: "Grading",                      description: "Rice is sorted by length and whole grains are separated from broken fractions." },
-      { order: 10, title: "Colour sorting",               description: "Optical sorting removes discoloured, damaged or foreign kernels from the stream." },
-      { order: 11, title: "Quality review",               description: "Samples are checked against the agreed specification before packing is released." },
-      { order: 12, title: "Packing & dispatch",           description: "Finished rice is packed into the agreed format, labelled and prepared for dispatch." }
+      { verified: false, order: 1,  title: "Paddy intake & selection",     description: "Incoming paddy is recorded, sampled and checked for visible defects before acceptance." },
+      { verified: false, order: 2,  title: "Pre-cleaning",                 description: "Straw, stones, dust and other field material are separated from the grain." },
+      { verified: false, order: 3,  title: "Drying / conditioning",        description: "Paddy moisture is brought to a level suitable for safe storage or processing." },
+      { verified: false, order: 4,  title: "Steaming / parboiling (optional)", description: "A hydrothermal step used only for products that require sella or parboiled characteristics." },
+      { verified: false, order: 5,  title: "Dehusking",                    description: "The outer husk is removed to expose the brown rice kernel." },
+      { verified: false, order: 6,  title: "Paddy separation",             description: "Unhusked grains are separated from the dehusked rice and returned to the process." },
+      { verified: false, order: 7,  title: "Milling / whitening",          description: "Bran layers are removed progressively to reach the required whiteness and finish." },
+      { verified: false, order: 8,  title: "Polishing",                    description: "The grain surface is refined to the agreed polish level and appearance." },
+      { verified: false, order: 9,  title: "Grading",                      description: "Rice is sorted by length and whole grains are separated from broken fractions." },
+      { verified: false, order: 10, title: "Colour sorting",               description: "Optical sorting removes discoloured, damaged or foreign kernels from the stream." },
+      { verified: false, order: 11, title: "Quality review",               description: "Samples are checked against the agreed specification before packing is released." },
+      { verified: false, order: 12, title: "Packing & dispatch",           description: "Finished rice is packed into the agreed format, labelled and prepared for dispatch." }
     ]
   },
 
   /* ------------------------------------------------------------ facilities */
   facilities: [
-    { id: "intake",     title: "Paddy intake area",   description: "Receiving, weighing and initial sampling point for incoming paddy.", image: "Paddy intake area" },
-    { id: "dryers",     title: "Drying & conditioning", description: "Moisture management before storage or processing.", image: "Drying and conditioning area" },
-    { id: "husking",    title: "Dehusking line",      description: "Husk removal and paddy separation equipment.", image: "Dehusking line" },
-    { id: "milling",    title: "Milling & polishing", description: "Whitening and polishing stages for white rice forms.", image: "Milling and polishing line" },
-    { id: "sorting",    title: "Grading & colour sorting", description: "Length grading and optical sorting of finished rice.", image: "Grading and colour sorting" },
-    { id: "laboratory", title: "Sample & testing area", description: "Space reserved for moisture, broken and specification checks.", image: "Sample and testing area" },
-    { id: "storage",    title: "Storage",             description: "Paddy and finished-goods storage slots.", image: "Storage area" },
-    { id: "packing",    title: "Packing hall",        description: "Bag filling, weighing, stitching and labelling area.", image: "Packing hall" }
+    { verified: false, id: "intake",     title: "Paddy intake area",   description: "Receiving, weighing and initial sampling point for incoming paddy.", image: "Paddy intake area" },
+    { verified: false, id: "dryers",     title: "Drying & conditioning", description: "Moisture management before storage or processing.", image: "Drying and conditioning area" },
+    { verified: false, id: "husking",    title: "Dehusking line",      description: "Husk removal and paddy separation equipment.", image: "Dehusking line" },
+    { verified: false, id: "milling",    title: "Milling & polishing", description: "Whitening and polishing stages for white rice forms.", image: "Milling and polishing line" },
+    { verified: false, id: "sorting",    title: "Grading & colour sorting", description: "Length grading and optical sorting of finished rice.", image: "Grading and colour sorting" },
+    { verified: false, id: "laboratory", title: "Sample & testing area", description: "Space reserved for moisture, broken and specification checks.", image: "Sample and testing area" },
+    { verified: false, id: "storage",    title: "Storage",             description: "Paddy and finished-goods storage slots.", image: "Storage area" },
+    { verified: false, id: "packing",    title: "Packing hall",        description: "Bag filling, weighing, stitching and labelling area.", image: "Packing hall" }
   ],
 
   /* --------------------------------------------------------------- quality */
   quality: {
     checkpoints: [
-      { title: "Incoming paddy check",   description: "Visual condition and moisture are reviewed when paddy is received." },
-      { title: "Moisture control",       description: "Moisture is monitored through drying and before milling." },
-      { title: "Broken percentage",      description: "Broken kernels are measured against the agreed specification." },
-      { title: "Grain length & grading", description: "Length and grade are checked after milling and grading." },
-      { title: "Colour sorting review",  description: "Sorted output is reviewed for discoloured or foreign kernels." },
-      { title: "Pre-packing inspection", description: "A final sample check is made before packing is released." }
+      { verified: false, title: "Incoming paddy check",   description: "Visual condition and moisture are reviewed when paddy is received." },
+      { verified: false, title: "Moisture control",       description: "Moisture is monitored through drying and before milling." },
+      { verified: false, title: "Broken percentage",      description: "Broken kernels are measured against the agreed specification." },
+      { verified: false, title: "Grain length & grading", description: "Length and grade are checked after milling and grading." },
+      { verified: false, title: "Colour sorting review",  description: "Sorted output is reviewed for discoloured or foreign kernels." },
+      { verified: false, title: "Pre-packing inspection", description: "A final sample check is made before packing is released." }
     ],
     vocabulary: [
-      { term: "Moisture content",  description: "Water content of the rice, normally expressed as a percentage." },
-      { term: "Broken percentage", description: "Proportion of broken kernels in a specified sample or lot." },
-      { term: "Head rice",         description: "Whole kernels remaining after milling." },
-      { term: "Grain length",      description: "Average kernel length of the lot, usually in millimetres." },
-      { term: "Foreign matter",    description: "Non-rice material present in the lot, expressed as a percentage." }
+      { verified: false, term: "Moisture content",  description: "Water content of the rice, normally expressed as a percentage." },
+      { verified: false, term: "Broken percentage", description: "Proportion of broken kernels in a specified sample or lot." },
+      { verified: false, term: "Head rice",         description: "Whole kernels remaining after milling." },
+      { verified: false, term: "Grain length",      description: "Average kernel length of the lot, usually in millimetres." },
+      { verified: false, term: "Foreign matter",    description: "Non-rice material present in the lot, expressed as a percentage." }
     ]
   },
 
@@ -428,36 +428,37 @@ const SITE_DATA = {
 
   /* -------------------------------------------------------------- gallery */
   gallery: [
-    { id: "g1",  title: "Mill exterior",          category: "Mill",       alt: "Illustrative placeholder for a rice mill exterior photograph" },
-    { id: "g2",  title: "Paddy intake",           category: "Paddy",      alt: "Illustrative placeholder for paddy intake area" },
-    { id: "g3",  title: "Paddy sample",           category: "Paddy",      alt: "Illustrative placeholder for a paddy grain sample" },
-    { id: "g4",  title: "Drying area",            category: "Processing", alt: "Illustrative placeholder for a drying and conditioning area" },
-    { id: "g5",  title: "Dehusking line",         category: "Processing", alt: "Illustrative placeholder for dehusking equipment" },
-    { id: "g6",  title: "Milling line",           category: "Processing", alt: "Illustrative placeholder for a milling and polishing line" },
-    { id: "g7",  title: "Colour sorter",          category: "Processing", alt: "Illustrative placeholder for an optical colour sorter" },
-    { id: "g8",  title: "Finished white rice",    category: "Product",    alt: "Illustrative placeholder for finished white rice" },
-    { id: "g9",  title: "Sella rice",             category: "Product",    alt: "Illustrative placeholder for sella rice" },
-    { id: "g10", title: "Retail pack",            category: "Packaging",  alt: "Illustrative placeholder for a retail rice pack" },
-    { id: "g11", title: "Bulk bag",               category: "Packaging",  alt: "Illustrative placeholder for a bulk FIBC rice bag" },
-    { id: "g12", title: "Storage warehouse",      category: "Warehouse",  alt: "Illustrative placeholder for a rice storage warehouse" }
+    { verified: false, id: "g1",  title: "Mill exterior",          category: "Mill",       alt: "Illustrative placeholder for a rice mill exterior photograph" },
+    { verified: false, id: "g2",  title: "Paddy intake",           category: "Paddy",      alt: "Illustrative placeholder for paddy intake area" },
+    { verified: false, id: "g3",  title: "Paddy sample",           category: "Paddy",      alt: "Illustrative placeholder for a paddy grain sample" },
+    { verified: false, id: "g4",  title: "Drying area",            category: "Processing", alt: "Illustrative placeholder for a drying and conditioning area" },
+    { verified: false, id: "g5",  title: "Dehusking line",         category: "Processing", alt: "Illustrative placeholder for dehusking equipment" },
+    { verified: false, id: "g6",  title: "Milling line",           category: "Processing", alt: "Illustrative placeholder for a milling and polishing line" },
+    { verified: false, id: "g7",  title: "Colour sorter",          category: "Processing", alt: "Illustrative placeholder for an optical colour sorter" },
+    { verified: false, id: "g8",  title: "Finished white rice",    category: "Product",    alt: "Illustrative placeholder for finished white rice" },
+    { verified: false, id: "g9",  title: "Sella rice",             category: "Product",    alt: "Illustrative placeholder for sella rice" },
+    { verified: false, id: "g10", title: "Retail pack",            category: "Packaging",  alt: "Illustrative placeholder for a retail rice pack" },
+    { verified: false, id: "g11", title: "Bulk bag",               category: "Packaging",  alt: "Illustrative placeholder for a bulk FIBC rice bag" },
+    { verified: false, id: "g12", title: "Storage warehouse",      category: "Warehouse",  alt: "Illustrative placeholder for a rice storage warehouse" }
   ],
 
   /* ----------------------------------------------------------------- faqs */
   faqs: [
-    { q: "How do I request a quotation?", a: "Use the request-a-quote form on the Contact page, or send the product, quantity, packing preference and destination by WhatsApp or email. A written quotation is prepared against those details." },
-    { q: "Can I request a sample before ordering?", a: "Sample requests can be discussed. Tell us the variety, processing form and the specification you want to check, and the sales team will confirm what can be arranged." },
-    { q: "Which rice forms are available?", a: "The catalogue structure covers white, steam, sella / parboiled and brown forms across Basmati and non-Basmati categories. Availability of a specific variety and form is confirmed per enquiry." },
-    { q: "Do you offer private-label packing?", a: "Private-label packing can be discussed subject to agreed volumes, artwork requirements and packing format. Share your brand details with the enquiry and the team will respond." },
-    { q: "What specifications can be agreed?", a: "Typical buyer specification points include moisture content, broken percentage, head rice, grain length and foreign matter. The exact values are agreed in writing before an order is confirmed." },
-    { q: "How is the rice packed?", a: "Packing options include PP woven, non-woven, BOPP laminated, jute, poly bags, cartons and FIBC / jumbo bags in various sizes. Confirmed formats depend on the order." },
-    { q: "Can I visit the mill?", a: "Mill visits can be arranged by appointment. Contact the sales team with your preferred date so it can be coordinated with operations." },
-    { q: "What is the minimum order quantity?", a: "Minimum order quantities depend on the variety, packing format and destination. Share your requirement and the team will confirm." },
-    { q: "How long does an order take?", a: "Lead time depends on the product form, packing format and quantity. A delivery schedule is confirmed with the quotation." },
-    { q: "Which areas do you supply?", a: "Supply areas are confirmed per enquiry. Share your destination and the team will confirm whether it can be served." }
+    { verified: false, q: "How do I request a quotation?", a: "Use the request-a-quote form on the Contact page, or send the product, quantity, packing preference and destination by WhatsApp or email. A written quotation is prepared against those details." },
+    { verified: false, q: "Can I request a sample before ordering?", a: "Sample requests can be discussed. Tell us the variety, processing form and the specification you want to check, and the sales team will confirm what can be arranged." },
+    { verified: false, q: "Which rice forms are available?", a: "The catalogue structure covers white, steam, sella / parboiled and brown forms across Basmati and non-Basmati categories. Availability of a specific variety and form is confirmed per enquiry." },
+    { verified: false, q: "Do you offer private-label packing?", a: "Private-label packing can be discussed subject to agreed volumes, artwork requirements and packing format. Share your brand details with the enquiry and the team will respond." },
+    { verified: false, q: "What specifications can be agreed?", a: "Typical buyer specification points include moisture content, broken percentage, head rice, grain length and foreign matter. The exact values are agreed in writing before an order is confirmed." },
+    { verified: false, q: "How is the rice packed?", a: "Packing options include PP woven, non-woven, BOPP laminated, jute, poly bags, cartons and FIBC / jumbo bags in various sizes. Confirmed formats depend on the order." },
+    { verified: false, q: "Can I visit the mill?", a: "Mill visits can be arranged by appointment. Contact the sales team with your preferred date so it can be coordinated with operations." },
+    { verified: false, q: "What is the minimum order quantity?", a: "Minimum order quantities depend on the variety, packing format and destination. Share your requirement and the team will confirm." },
+    { verified: false, q: "How long does an order take?", a: "Lead time depends on the product form, packing format and quantity. A delivery schedule is confirmed with the quotation." },
+    { verified: false, q: "Which areas do you supply?", a: "Supply areas are confirmed per enquiry. Share your destination and the team will confirm whether it can be served." }
   ],
 
   /* ---------------------------------------------------------------- about */
   about: {
+    verified: false,
     intro:
       "Usman Rice Mills is a rice milling and processing business based in Arifwala, Punjab, Pakistan. The business works with paddy and finished rice and serves trade buyers who need clear specifications and dependable communication.",
     focus:
