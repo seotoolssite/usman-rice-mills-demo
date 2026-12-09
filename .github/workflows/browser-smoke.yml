@@ -333,6 +333,46 @@ jobs:
                 if (!seo.title || !seo.description) errors.push("Missing SEO title/description: " + path);
               }
             }
+            // Nastaliq typography regression checks on the dedicated Urdu routes.
+            for (const slug of ["", "about.html", "products.html", "product-detail.html?id=super-kernel-basmati-white",
+              "processing.html", "facilities.html", "quality.html", "packaging.html", "gallery.html",
+              "faq.html", "contact.html", "blog.html", "article-template.html?slug=reading-a-rice-specification"]) {
+              const response = await page.goto(process.env.BASE_URL + "ur/" + slug, { waitUntil: "networkidle" });
+              if (!response || !response.ok()) { errors.push("Urdu typography route failed: " + slug); continue; }
+              await page.evaluate(() => document.fonts.ready);
+              const typography = await page.evaluate(() => {
+                const paragraph = document.querySelector("main .page-hero p.lead") || document.querySelector("main p:not(.eyebrow)");
+                const heading = document.querySelector("main h1");
+                const ratio = el => el ? parseFloat(getComputedStyle(el).lineHeight) / parseFloat(getComputedStyle(el).fontSize) : 0;
+                return { lang: document.documentElement.lang, dir: document.documentElement.dir,
+                  family: getComputedStyle(document.body).fontFamily,
+                  fontLoaded: document.fonts.check('16px "Noto Nastaliq Urdu"'),
+                  paragraphRatio: ratio(paragraph), headingRatio: ratio(heading),
+                  hasUrdu: /[\\u0600-\\u06FF]/.test(document.querySelector("main")?.innerText || "") };
+              });
+              if (typography.lang !== "ur" || typography.dir !== "rtl" || !typography.hasUrdu)
+                errors.push("Urdu route content / direction incorrect: " + slug + " " + JSON.stringify(typography));
+              if (!typography.family.includes("Noto Nastaliq Urdu") || !typography.fontLoaded)
+                errors.push("Noto Nastaliq Urdu web font did not load: " + slug + " " + JSON.stringify(typography));
+              if (typography.paragraphRatio < 2.3 || typography.headingRatio < 2.0)
+                errors.push("Nastaliq line-height is too tight: " + slug + " " + JSON.stringify(typography));
+            }
+
+            // Dynamic language switch must load Nastaliq font and apply readable line spacing too.
+            await page.goto(process.env.BASE_URL + "index.html", { waitUntil: "networkidle" });
+            await page.locator('.header-actions [data-language="ur"]').click();
+            await page.evaluate(() => document.fonts.ready);
+            const switchedTypography = await page.evaluate(() => {
+              const p = document.querySelector("main p:not(.eyebrow)");
+              return { lang: document.documentElement.lang, dir: document.documentElement.dir,
+                family: getComputedStyle(document.body).fontFamily,
+                fontLoaded: document.fonts.check('16px "Noto Nastaliq Urdu"'),
+                paragraphRatio: p ? parseFloat(getComputedStyle(p).lineHeight) / parseFloat(getComputedStyle(p).fontSize) : 0 };
+            });
+            if (switchedTypography.lang !== "ur" || switchedTypography.dir !== "rtl" ||
+                !switchedTypography.family.includes("Noto Nastaliq Urdu") || !switchedTypography.fontLoaded || switchedTypography.paragraphRatio < 2.3)
+              errors.push("Dynamic Urdu switch did not apply loaded Nastaliq typography: " + JSON.stringify(switchedTypography));
+            await page.locator('.header-actions [data-language="en"]').click();
             await page.goto(process.env.BASE_URL + "en/about.html", { waitUntil: "networkidle" });
             await page.locator('.header-actions [data-language="ur"]').click();
             await page.waitForURL("**/ur/about.html");
