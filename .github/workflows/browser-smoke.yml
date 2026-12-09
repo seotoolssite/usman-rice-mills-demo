@@ -164,6 +164,8 @@ jobs:
             if (mobileLanguage.lang !== "ur" || mobileLanguage.dir !== "rtl" || mobileLanguage.saved !== "ur") {
               errors.push("Mobile Urdu switch did not apply Urdu / RTL or save preference");
             }
+            // Restore English so the remaining legacy assertions use their expected labels.
+            await page.locator('.mobile-panel [data-language="en"]').click();
 
             await page.goto(process.env.BASE_URL + "products.html", { waitUntil: "networkidle" });
             await page.locator("#filterSearch").fill("IRRI-6");
