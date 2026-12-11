@@ -1,6 +1,8 @@
 name: Browser Smoke Tests
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
 
@@ -15,7 +17,7 @@ jobs:
       - name: Check out deployed source
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -23,6 +25,7 @@ jobs:
           node-version: 20
 
       - name: Wait for the matching GitHub Pages deployment
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -42,6 +45,17 @@ jobs:
           echo "Timed out waiting for GitHub Pages deployment."
           exit 1
 
+      - name: Start local preview server for pull requests
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m http.server 4173 --directory . >/tmp/urm-preview.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/urm-preview.log
+          exit 1
+
       - name: Install isolated Playwright test dependency
         run: npm install --prefix /tmp/urm-playwright --no-save playwright@1.56.1
 
@@ -51,7 +65,7 @@ jobs:
       - name: Test published pages and interactions
         env:
           NODE_PATH: /tmp/urm-playwright/node_modules
-          BASE_URL: https://seotoolssite.github.io/usman-rice-mills-demo/
+          BASE_URL: ${{ github.event_name == 'pull_request' && 'http://127.0.0.1:4173/' || 'https://seotoolssite.github.io/usman-rice-mills-demo/' }}
         run: |
           node <<'NODE'
           const { chromium } = require("playwright");
