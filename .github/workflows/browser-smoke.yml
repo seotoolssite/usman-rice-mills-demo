@@ -133,13 +133,17 @@ jobs:
               lang: document.documentElement.lang,
               dir: document.documentElement.dir,
               saved: localStorage.getItem("urm-language"),
-              heading: document.querySelector("main h1")?.innerText.trim()
+              heading: document.querySelector("main h1")?.innerText.trim(),
+              paragraph: document.querySelector("main .hero__text")?.innerText.replace(/\s+/g, " ").trim()
             }));
             if (languageState.lang !== "ur" || languageState.dir !== "rtl" || languageState.saved !== "ur") {
               errors.push("Urdu switch did not apply Urdu / RTL or save the preference");
             }
-            if (languageState.heading !== "چاول کی ملنگ خریدار کی طے شدہ ضرورت کے مطابق۔") {
+            if (languageState.heading !== "خریدار کی ضرورت کے مطابق چاول کی فراہمی") {
               errors.push("Home page heading was not translated into Urdu: " + languageState.heading);
+            }
+            if (languageState.paragraph !== "عثمان رائس ملز ہول سیل خریداروں، چاول کے تاجروں، ڈسٹری بیوٹرز اور دیگر کاروباری خریداروں کو ان کی ضروریات کے مطابق معیاری چاول فراہم کرتی ہے۔ دستیاب اقسام دیکھیں، مصنوعات کی تفصیلات جانیں اور اپنی ضرورت کے مطابق ہم سے رابطہ کریں۔") {
+              errors.push("Home page Urdu introductory paragraph did not match the approved copy: " + languageState.paragraph);
             }
             await page.reload({ waitUntil: "networkidle" });
             const reloadLanguage = await page.evaluate(() => ({
@@ -164,6 +168,7 @@ jobs:
                 dir: document.documentElement.dir
               }));
               if (state.lang !== "ur" || state.dir !== "rtl") errors.push(file + ": Urdu preference did not persist across pages");
+              if ((await page.locator("body").innerText()).includes("ملنگ")) errors.push(file + ": old Urdu milling term remains visible");
             }
 
             // Check RTL overflow at tablet and narrow-mobile widths on key buyer pages.
@@ -392,15 +397,43 @@ jobs:
             await page.waitForURL("**/ur/about.html");
             if (!page.url().endsWith("/ur/about.html")) errors.push("Language switch did not preserve the current page URL");
 
-            // Dark mode must toggle and persist across a reload.
+            // Theme toggle: desktop and mobile, both themes, synchronized state and screenshots.
+            const fs = require("fs");
+            fs.mkdirSync("artifacts", { recursive: true });
             await page.goto(process.env.BASE_URL + "en/", { waitUntil: "networkidle" });
-            await page.locator(".header-actions .theme-toggle").click();
-            if (await page.locator("html").getAttribute("data-theme") !== "dark") errors.push("Dark mode did not activate");
+            await page.evaluate(() => { localStorage.setItem("urm-theme", "light"); document.documentElement.setAttribute("data-theme", "light"); });
+            await page.reload({ waitUntil: "networkidle" });
+            const desktopToggle = page.locator(".header-actions .theme-toggle");
+            await desktopToggle.screenshot({ path: "artifacts/theme-desktop-light.png" });
+            const moonPath = await desktopToggle.locator("svg path").getAttribute("d");
+            if (!moonPath || !(await desktopToggle.getAttribute("aria-label")).includes("dark")) errors.push("Desktop light-mode crescent icon or accessible label missing");
+            await desktopToggle.click();
+            if (await page.locator("html").getAttribute("data-theme") !== "dark") errors.push("Desktop dark mode did not activate");
             if (await page.evaluate(() => localStorage.getItem("urm-theme")) !== "dark") errors.push("Dark mode preference was not saved");
+            if (await page.locator(".mobile-panel .theme-toggle").getAttribute("aria-pressed") !== "true") errors.push("Mobile theme toggle did not synchronize to dark mode");
+            await desktopToggle.screenshot({ path: "artifacts/theme-desktop-dark.png" });
             await page.reload({ waitUntil: "networkidle" });
             if (await page.locator("html").getAttribute("data-theme") !== "dark") errors.push("Dark mode did not persist after reload");
-            await page.locator(".header-actions .theme-toggle").click();
-            if (await page.locator("html").getAttribute("data-theme") !== "light") errors.push("Light mode did not restore");
+
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.locator(".nav-toggle").click();
+            const mobileToggle = page.locator(".mobile-panel .theme-toggle");
+            await mobileToggle.screenshot({ path: "artifacts/theme-mobile-dark.png" });
+            await mobileToggle.click();
+            if (await page.locator("html").getAttribute("data-theme") !== "light") errors.push("Mobile toggle did not restore light mode");
+            if (await page.locator(".header-actions .theme-toggle").getAttribute("aria-pressed") !== "false") errors.push("Desktop theme toggle did not synchronize to light mode");
+            await mobileToggle.screenshot({ path: "artifacts/theme-mobile-light.png" });
+            await mobileToggle.click();
+            if (await page.locator("html").getAttribute("data-theme") !== "dark") errors.push("Mobile dark mode did not activate");
+            await mobileToggle.click();
+            if (await page.locator("html").getAttribute("data-theme") !== "light") errors.push("Mobile light mode did not restore");
+
+            // Capture the requested Urdu hero copy at desktop and mobile sizes.
+            await page.setViewportSize({ width: 1440, height: 1000 });
+            await page.goto(process.env.BASE_URL + "ur/", { waitUntil: "networkidle" });
+            await page.locator(".hero__copy").screenshot({ path: "artifacts/urdu-hero-desktop.png" });
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.locator(".hero__copy").screenshot({ path: "artifacts/urdu-hero-mobile.png" });
 
             await browser.close();
             if (errors.length) {
@@ -413,3 +446,12 @@ jobs:
             process.exit(1);
           });
           NODE
+
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: usman-rice-mills-visual-qa
+          path: artifacts/*.png
+          if-no-files-found: warn
+          retention-days: 7
