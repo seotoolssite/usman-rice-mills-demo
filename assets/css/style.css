@@ -1375,3 +1375,9 @@ html[dir="rtl"] .field input,html[dir="rtl"] .field select,html[dir="rtl"] .fiel
 html[dir="rtl"] .field textarea{min-height:9rem}
 html[dir="rtl"] .section-head,html[dir="rtl"] .page-hero__inner{gap:1.25rem}
 html[dir="rtl"] p,html[dir="rtl"] li,html[dir="rtl"] dd,html[dir="rtl"] .card__text{overflow-wrap:break-word;word-break:normal}
+
+/* Theme toggle icon: preserve the compact control footprint and reference crescent proportions. */
+.theme-toggle{width:40px;height:40px;min-width:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.theme-toggle svg{width:22px;height:22px;display:block;flex:none}
+.theme-toggle:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.theme-toggle svg{transition:transform .18s ease}.theme-toggle:hover svg{transform:rotate(-8deg)}}
