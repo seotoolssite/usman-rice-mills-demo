@@ -179,10 +179,49 @@
     ]);
   }
 
+  function themeIcon(dark) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "22");
+    svg.setAttribute("height", "22");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    if (dark) {
+      path.setAttribute("d", "M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z");
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "#F4C542");
+      path.setAttribute("stroke-width", "1.8");
+      path.setAttribute("stroke-linecap", "round");
+    } else {
+      path.setAttribute("d", "M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 9.2 9.2 0 1 0 20.5 15.2Z");
+      path.setAttribute("fill", "#F4C542");
+    }
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function syncThemeToggles() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    Array.prototype.forEach.call(document.querySelectorAll(".theme-toggle"), function (button) {
+      var label = dark ? "Switch to light mode" : "Switch to dark mode";
+      button.setAttribute("aria-label", label);
+      button.setAttribute("title", label);
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+      while (button.firstChild) button.removeChild(button.firstChild);
+      button.appendChild(themeIcon(dark));
+    });
+  }
+
   function buildThemeToggle() {
-    var dark=document.documentElement.getAttribute("data-theme")==="dark";
-    var button=el("button",{type:"button",class:"theme-toggle","aria-label":"Toggle dark mode",title:"Toggle dark mode","aria-pressed":dark?"true":"false",text:dark?"☀":"☾"});
-    button.addEventListener("click",function(){var next=document.documentElement.getAttribute("data-theme")!=="dark";document.documentElement.setAttribute("data-theme",next?"dark":"light");button.setAttribute("aria-pressed",next?"true":"false");button.setAttribute("aria-label",next?"Switch to light mode":"Switch to dark mode");button.title=next?"Switch to light mode":"Switch to dark mode";button.textContent=next?"☀":"☾";try{localStorage.setItem("urm-theme",next?"dark":"light");}catch(e){}});return button;
+    var button = el("button", { type: "button", class: "theme-toggle", "aria-label": "Switch to dark mode", title: "Switch to dark mode", "aria-pressed": "false" });
+    button.addEventListener("click", function () {
+      var nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      document.documentElement.setAttribute("data-theme", nextDark ? "dark" : "light");
+      try { localStorage.setItem("urm-theme", nextDark ? "dark" : "light"); } catch (e) {}
+      syncThemeToggles();
+    });
+    return button;
   }
 
   function buildLangSwitch() {
@@ -371,12 +410,37 @@
 
   /* ----------------------------------------------------------------- init */
   function init() {
-    try { if (localStorage.getItem("urm-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem("urm-theme"); } catch (e) {}
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    } else {
+      var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", systemDark ? "dark" : "light");
+    }
+    if (window.matchMedia) {
+      var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+      if (systemTheme.addEventListener) systemTheme.addEventListener("change", function (event) {
+        var saved = null;
+        try { saved = localStorage.getItem("urm-theme"); } catch (e) {}
+        if (saved !== "dark" && saved !== "light") {
+          document.documentElement.setAttribute("data-theme", event.matches ? "dark" : "light");
+          syncThemeToggles();
+        }
+      });
+    }
+    window.addEventListener("storage", function (event) {
+      if (event.key === "urm-theme" && (event.newValue === "dark" || event.newValue === "light")) {
+        document.documentElement.setAttribute("data-theme", event.newValue);
+        syncThemeToggles();
+      }
+    });
     if (!DATA) {
       console.error("SITE_DATA missing. Load site-data.js before components.js.");
       return;
     }
     buildHeader();
+    syncThemeToggles();
     buildBreadcrumbs();
     buildFooter();
     buildMobileCta();
